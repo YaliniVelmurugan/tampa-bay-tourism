@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { DAYS_AHEAD, addDays, fetchEvents, monthDay, occursOn, toDayKey, type EventItem } from './tampaEvents'
 
 type IconName = 'arrow' | 'calendar' | 'chevron' | 'menu' | 'pin' | 'search' | 'wave' | 'x'
 
@@ -21,213 +22,66 @@ function Icon({ name, className = 'h-5 w-5' }: { name: IconName; className?: str
   )
 }
 
-type EventItem = {
-  day: string
-  lastDay?: string
-  weekday: string
-  date: string
-  time: string
-  title: string
-  venue: string
-  price?: string
-  description: string
-  image: string
-  url: string
-}
-
-const events: EventItem[] = [
-  {
-    day: '25', weekday: 'WED', date: 'Nov 25', time: '7:00 PM',
-    title: 'Tampa Bay Lightning vs. Carolina Hurricanes',
-    venue: 'Benchmark International Arena · Tampa',
-    description: 'Come cheer on the Lightning as they take on the Carolina Hurricanes.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2024/03/423249448_10161556265748641_691108566078644159_n.jpg',
-    url: 'https://thatssotampa.com/event/tampa-bay-lightning-vs-carolina-hurricanes/',
-  },
-  {
-    day: '25', weekday: 'WED', date: 'Nov 25', time: '7:00–9:00 PM',
-    title: 'Big Picture: Midnight Cowboy (1969)',
-    venue: 'Tampa Theatre · Downtown Tampa', price: '$10–$13',
-    description: 'Catch the 1969 classic on the big screen at the historic Tampa Theatre.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/11/midnightcowboy_fb.jpg',
-    url: 'https://thatssotampa.com/event/big-picture-midnight-cowboy-1969/',
-  },
-  {
-    day: '25', weekday: 'WED', date: 'Nov 25', time: '8:00–10:00 PM',
-    title: 'Movie Night at Lower Deck: The Nightmare Before Christmas',
-    venue: 'Lower Deck · Harbour Island', price: 'Free',
-    description: 'Movie night on the deck with fresh popcorn, movie snacks, and waterfront views.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/10/Movie-Night-at-Lower-Deck-The-Nightmare-Before-Christmas.jpg',
-    url: 'https://thatssotampa.com/event/movie-night-at-lower-deck-the-nightmare-before-christmas/',
-  },
-  {
-    day: '26', weekday: 'THU', date: 'Nov 26', time: '10:00 AM–9:00 PM',
-    title: 'Thanksgiving Three-Course Chef’s Feast',
-    venue: 'Rusty Pelican Tampa · Rocky Point', price: '$30–$89',
-    description: 'Celebrate Thanksgiving with a waterfront chef’s feast, seasonal favorites, and holiday desserts.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/10/RPT_Thanksgiving_1-scaled.jpg',
-    url: 'https://thatssotampa.com/event/thanksgiving-three-course-chefs-feast/',
-  },
-  {
-    day: '26', weekday: 'THU', date: 'Nov 26', time: '11:00 AM–10:00 PM',
-    title: 'Celebrate Thanksgiving at Che Vita',
-    venue: 'Che Vita Tampa · Downtown', price: '$55',
-    description: 'Leave the cooking to the team at Che Vita and gather around the table for Thanksgiving.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/10/Che-Vita-Thanksgiving-Carousel-Insta-Post.jpg',
-    url: 'https://thatssotampa.com/event/celebrate-thanksgiving-at-che-vita/',
-  },
-  {
-    day: '26', weekday: 'THU', date: 'Nov 26', time: '2:00–8:00 PM',
-    title: 'Thanksgiving Feast at Hotel Haya',
-    venue: 'Flor Fina · Ybor City', price: '$25–$85',
-    description: 'Enjoy a festive holiday spread with roasted turkey, prime rib, seasonal sides, and dessert.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/11/Screenshot-2026-11-03-123045.jpg',
-    url: 'https://thatssotampa.com/event/thanksgiving-feast-at-hotel-haya/',
-  },
-  {
-    day: '27', lastDay: '28', weekday: 'FRI', date: 'Nov 27–28', time: 'Multiple showtimes',
-    title: 'Red Grant',
-    venue: 'Funny Bone Comedy Club · Ybor City', price: '$32',
-    description: 'Comedian Red Grant brings his high-energy stand-up to Tampa for a weekend of shows.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/09/image-94.jpg',
-    url: 'https://thatssotampa.com/event/red-grant/',
-  },
-  {
-    day: '27', lastDay: '29', weekday: 'FRI', date: 'Nov 27–29', time: 'All day',
-    title: 'The Doll Lady Estate Sale — A Lifetime Collection',
-    venue: '3312 W Barcelona St · South Tampa', price: '$1',
-    description: 'Explore a three-day collection of vintage jewelry, watches, art, collectibles, and more.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/11/flyer-v2-1.jpg',
-    url: 'https://thatssotampa.com/event/the-doll-lady-estate-sale-a-lifetime-collection/',
-  },
-  {
-    day: '27', lastDay: '29', weekday: 'FRI', date: 'Nov 27–29', time: 'All day',
-    title: 'Sanding Ovations 2026',
-    venue: 'Treasure Island Beach · Treasure Island',
-    description: 'Watch master sculptors transform sand and water into extraordinary works of art.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/11/Sanding-Ovations-2026-VRQlzp.png',
-    url: 'https://thatssotampa.com/event/sanding-ovations-2026/',
-  },
-  {
-    day: '27', weekday: 'FRI', date: 'Nov 27', time: '3:00 PM',
-    title: 'Tampa Bay Lightning vs. Ottawa Senators',
-    venue: 'Benchmark International Arena · Tampa',
-    description: 'Cheer on the Bolts as Tampa Bay faces the Ottawa Senators.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2024/03/423249448_10161556265748641_691108566078644159_n.jpg',
-    url: 'https://thatssotampa.com/event/tampa-bay-lightning-vs-ottawa-senators/',
-  },
-  {
-    day: '27', weekday: 'FRI', date: 'Nov 27', time: '6:00 PM',
-    title: 'Christmas Tree Lighting at Dinosaur World',
-    venue: 'Dinosaur World · Plant City', price: 'Free',
-    description: 'Kick off the holiday season with an outdoor tree lighting and a visit from Santa.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/11/Glowing-Rainbow-Christmas-Tree-at-Dusk_2.jpg',
-    url: 'https://thatssotampa.com/event/christmas-tree-lighting-at-dinosaur-world/',
-  },
-  {
-    day: '28', weekday: 'SAT', date: 'Nov 28', time: 'All day',
-    title: 'Small Business Saturday at Hyde Park Village',
-    venue: 'Hyde Park Village · South Tampa',
-    description: 'Shop local boutiques, restaurants, and specialty shops during this neighborhood celebration.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/11/small-biz-saturday.jpg',
-    url: 'https://thatssotampa.com/event/small-business-saturday-at-hyde-park-village/',
-  },
-  {
-    day: '28', lastDay: '29', weekday: 'SAT', date: 'Nov 28–29', time: 'All day',
-    title: 'Shopapalooza Festival',
-    venue: 'Vinoy Park · St. Petersburg',
-    description: 'Spend the weekend shopping local makers and independent businesses along the waterfront.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/09/palooza-1_orig-ZBvv7Z.jpg',
-    url: 'https://thatssotampa.com/event/shopapalooza-festival/',
-  },
-  {
-    day: '28', weekday: 'SAT', date: 'Nov 28', time: '8:00–10:00 AM',
-    title: 'Motors on MacDill',
-    venue: '1983 · South Tampa', price: 'Free',
-    description: 'Start Saturday with classic cruisers, custom builds, breakfast, and complimentary coffee.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/10/Motors-on-MacDill.jpg',
-    url: 'https://thatssotampa.com/event/motors-on-macdill-2/',
-  },
-  {
-    day: '28', weekday: 'SAT', date: 'Nov 28', time: '10:00–11:30 AM',
-    title: 'West Tampa Black History Walking Tour',
-    venue: 'Bob Buckhorn River Center · Downtown', price: '$25',
-    description: 'Explore West Tampa’s Black history with local historian Fred Hearns.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/11/Blowing-the-Man-Down-South-by-George-White-16.jpg',
-    url: 'https://thatssotampa.com/event/west-tampa-black-history-walking-tour/',
-  },
-  {
-    day: '28', weekday: 'SAT', date: 'Nov 28', time: '10:00 AM–2:00 PM',
-    title: 'Sunshine Market at Midtown Tampa',
-    venue: 'Midtown Commons · Midtown Tampa', price: 'Free',
-    description: 'Browse local makers, fresh food, art, jewelry, and more, with live music on the green.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2024/12/https___cdn.evbuc_.com_images_836405429_153964055593_1_original-e1733759230462.jpg',
-    url: 'https://thatssotampa.com/event/sunshine-market-at-midtown-tampa/2026-11-28/',
-  },
-  {
-    day: '28', weekday: 'SAT', date: 'Nov 28', time: '10:00 AM–2:00 PM',
-    title: 'Family Day: Director’s Cut',
-    venue: 'Tampa Bay History Center · Water Street', price: '$18.95',
-    description: 'Get hands-on with the creative techniques behind filmmaking, from Foley to costume design.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/10/Directors-Cut-Family-Day_1920x1080-WEB-SAFE.jpg',
-    url: 'https://thatssotampa.com/event/family-day-directors-cut/',
-  },
-  {
-    day: '28', weekday: 'SAT', date: 'Nov 28', time: '10:00 AM–3:00 PM',
-    title: 'Fall Into Fashion Event',
-    venue: 'Westchase Town Center · Westchase', price: 'Free',
-    description: 'Discover a curated mix of fashion, jewelry, plants, pets, and holiday finds from local makers.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/11/Fall-Into-Fashion-4.jpg',
-    url: 'https://thatssotampa.com/event/fall-into-fashion-event/',
-  },
-  {
-    day: '28', weekday: 'SAT', date: 'Nov 28', time: '10:00 AM–4:00 PM',
-    title: 'Handcrafted for Good',
-    venue: 'Florida School of Woodwork · Tampa Heights', price: 'Free',
-    description: 'Meet local makers and explore woodworking, creativity, and craft at this open-house fundraiser.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/11/Handcrafted-for-Good-Flyer-copy.jpg',
-    url: 'https://thatssotampa.com/event/handcrafted-for-good/',
-  },
-  {
-    day: '28', weekday: 'SAT', date: 'Nov 28', time: '10:00 AM–5:00 PM',
-    title: 'Heights Holiday Small Business Saturday Tour',
-    venue: 'The Disco Dolls Studio · Tampa Heights', price: 'Free',
-    description: 'Pick up a shopping passport and tour neighborhood businesses while supporting local shops.',
-    image: 'https://thatssotampa.com/wp-content/uploads/2026/11/smallbusiness.jpg',
-    url: 'https://thatssotampa.com/event/heights-holiday-small-business-saturday-tour/',
-  },
-]
-
-const dates = [
-  { day: '25', weekday: 'WED', label: 'Wed, Nov 25' },
-  { day: '26', weekday: 'THU', label: 'Thu, Nov 26' },
-  { day: '27', weekday: 'FRI', label: 'Fri, Nov 27' },
-  { day: '28', weekday: 'SAT', label: 'Sat, Nov 28' },
-  { day: '29', weekday: 'SUN', label: 'Sun, Nov 29' },
-]
-
 export default function EventsPage() {
   const [query, setQuery] = useState('')
   const [selectedDate, setSelectedDate] = useState('all')
   const [freeOnly, setFreeOnly] = useState(false)
   const [view, setView] = useState<'list' | 'calendar'>('list')
   const [menuOpen, setMenuOpen] = useState(false)
+  const [events, setEvents] = useState<EventItem[]>([])
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+
+  const today = useMemo(() => {
+    const now = new Date()
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  }, [])
+  const lastDay = useMemo(() => addDays(today, DAYS_AHEAD), [today])
+
+  const dates = useMemo(() => Array.from({ length: DAYS_AHEAD + 1 }, (_, index) => {
+    const date = addDays(today, index)
+    return {
+      day: toDayKey(date),
+      label: index === 0 ? `Today, ${monthDay(date)}` : date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }),
+    }
+  }), [today])
+
+  const rangeLabel = `${today.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })} – ${lastDay.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}`
+  const monthLabel = [...new Set([today, lastDay].map((date) => date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }).toUpperCase()))].join(' – ')
+
+  useEffect(() => {
+    const controller = new AbortController()
+    setStatus('loading')
+    fetchEvents(today, lastDay, controller.signal)
+      .then((items) => {
+        setEvents(items)
+        setStatus('ready')
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === 'AbortError') return
+        setStatus('error')
+      })
+    return () => controller.abort()
+  }, [today, lastDay])
 
   const filteredEvents = useMemo(() => {
     const searchTerm = query.trim().toLowerCase()
+    const firstDay = dates[0].day
+    const finalDay = dates[dates.length - 1].day
     return events.filter((event) => {
+      const inWindow = event.startDay <= finalDay && event.endDay >= firstDay
       const matchesQuery = !searchTerm || `${event.title} ${event.venue} ${event.description}`.toLowerCase().includes(searchTerm)
-      const matchesDate = selectedDate === 'all' || Number(event.day) <= Number(selectedDate) && Number(event.lastDay ?? event.day) >= Number(selectedDate)
-      const matchesPrice = !freeOnly || event.price === 'Free'
-      return matchesQuery && matchesDate && matchesPrice
+      const matchesDate = selectedDate === 'all' || occursOn(event, selectedDate)
+      const matchesPrice = !freeOnly || /free/i.test(event.price ?? '')
+      return inWindow && matchesQuery && matchesDate && matchesPrice
     })
-  }, [freeOnly, query, selectedDate])
+  }, [dates, events, freeOnly, query, selectedDate])
 
+  // With "all dates", multi-day and ongoing events are listed once, on the first day they appear in the window.
   const groupedEvents = dates.map((date) => ({
     ...date,
     events: filteredEvents.filter((event) => selectedDate === 'all'
-      ? event.day === date.day
-      : selectedDate === date.day && Number(event.day) <= Number(date.day) && Number(event.lastDay ?? event.day) >= Number(date.day)),
+      ? (event.startDay < dates[0].day ? date.day === dates[0].day : event.startDay === date.day)
+      : selectedDate === date.day && occursOn(event, date.day)),
   })).filter((date) => date.events.length > 0)
 
   return (
@@ -296,8 +150,8 @@ export default function EventsPage() {
               <span className="grid h-12 w-12 place-items-center rounded-full border border-[#ffcf63]/60 text-[#ffcf63]"><Icon name="calendar" /></span>
               <div>
                 <p className="text-[9px] font-bold tracking-[.18em] text-white/55">UP NEXT</p>
-                <p className="mt-1 font-display text-2xl">November 25–29</p>
-                <p className="mt-1 text-xs text-white/60">20 ways to get out and explore</p>
+                <p className="mt-1 font-display text-2xl">{rangeLabel}</p>
+                <p className="mt-1 text-xs text-white/60">{status === 'ready' ? `${filteredEvents.length} ways to get out and explore` : status === 'loading' ? 'Loading events…' : 'Events coming soon'}</p>
               </div>
             </div>
           </div>
@@ -346,10 +200,21 @@ export default function EventsPage() {
 
             <div className="mb-5 mt-8 flex items-center justify-between">
               <p className="text-xs text-[#31595a]"><strong className="text-[#123b3d]">{filteredEvents.length}</strong> events to explore</p>
-              <p className="hidden text-[10px] font-bold tracking-[.16em] text-[#31595a]/65 sm:block">TAMPA BAY · NOVEMBER 2026</p>
+              <p className="hidden text-[10px] font-bold tracking-[.16em] text-[#31595a]/65 sm:block">TAMPA BAY · {monthLabel}</p>
             </div>
 
-            {filteredEvents.length === 0 ? (
+            {status === 'loading' ? (
+              <div className="rounded-2xl border border-[#123b3d]/10 bg-white px-6 py-16 text-center">
+                <p className="font-display text-2xl">Loading events…</p>
+                <p className="mt-2 text-sm text-[#31595a]">Finding what&apos;s happening around the bay for {rangeLabel}.</p>
+              </div>
+            ) : status === 'error' ? (
+              <div className="rounded-2xl border border-dashed border-[#123b3d]/20 bg-white px-6 py-16 text-center">
+                <p className="font-display text-2xl">We couldn&apos;t load events right now</p>
+                <p className="mt-2 text-sm text-[#31595a]">Please try again in a moment, or browse the full calendar.</p>
+                <a href="https://thatssotampa.com/events/" target="_blank" rel="noreferrer" className="mt-5 inline-block rounded-full bg-[#123b3d] px-5 py-3 text-[10px] font-bold tracking-[.12em] text-white">VIEW EVENTS ON THAT&apos;S SO TAMPA</a>
+              </div>
+            ) : filteredEvents.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-[#123b3d]/20 bg-white px-6 py-16 text-center">
                 <p className="font-display text-2xl">No events found</p>
                 <p className="mt-2 text-sm text-[#31595a]">Try a different search or clear your filters.</p>
@@ -366,9 +231,9 @@ export default function EventsPage() {
                     </div>
                     <div className="space-y-3">
                       {group.events.map((event) => (
-                        <article key={event.title} className="group grid overflow-hidden rounded-2xl border border-[#123b3d]/10 bg-white transition hover:border-[#e55e3d]/35 hover:shadow-[0_12px_35px_rgba(17,59,61,.08)] sm:grid-cols-[170px_1fr] lg:grid-cols-[170px_1fr_auto]">
+                        <article key={event.id} className="group grid overflow-hidden rounded-2xl border border-[#123b3d]/10 bg-white transition hover:border-[#e55e3d]/35 hover:shadow-[0_12px_35px_rgba(17,59,61,.08)] sm:grid-cols-[170px_1fr] lg:grid-cols-[170px_1fr_auto]">
                           <a href={event.url} target="_blank" rel="noreferrer" className="relative block min-h-[190px] overflow-hidden bg-[#e8e2d5] sm:min-h-[170px]" aria-label={`Details for ${event.title}`}>
-                            <img src={event.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                            {event.image ? <img src={event.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <span className="absolute inset-0 grid place-items-center text-[#123b3d]/30"><Icon name="calendar" className="h-10 w-10" /></span>}
                             <span className="absolute left-3 top-3 rounded-full bg-[#fffdf8]/95 px-3 py-1.5 text-[9px] font-bold tracking-[.08em] text-[#123b3d]">{event.price ?? 'EVENT'}</span>
                           </a>
                           <div className="flex flex-col justify-center p-5 sm:p-6">
@@ -398,7 +263,7 @@ export default function EventsPage() {
                     </div>
                     <div className="divide-y divide-[#123b3d]/10">
                       {group.events.map((event) => (
-                        <a key={event.title} href={event.url} target="_blank" rel="noreferrer" className="group block py-4">
+                        <a key={event.id} href={event.url} target="_blank" rel="noreferrer" className="group block py-4">
                           <p className="text-[9px] font-bold tracking-[.1em] text-[#e55e3d]">{event.time}</p>
                           <p className="mt-1 font-display text-lg leading-tight transition group-hover:text-[#e55e3d]">{event.title}</p>
                           <p className="mt-1 text-[11px] text-[#31595a]">{event.venue}</p>

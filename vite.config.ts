@@ -12,6 +12,15 @@ export default defineConfig(({ mode }) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === 'development'
 
+  // That's So Tampa's events API doesn't send CORS headers, so the browser fetches it through this proxy.
+  const eventsProxy = {
+    '/api/tampa-events': {
+      target: 'https://thatssotampa.com',
+      changeOrigin: true,
+      rewrite: (requestPath: string) => requestPath.replace(/^\/api\/tampa-events/, '/wp-json/tribe/events/v1/events'),
+    },
+  }
+
   return {
     base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : '/',
     build: {
@@ -36,6 +45,7 @@ react(),
       host: process.env.FIGMA_DEV_SERVER_HOST || '0.0.0.0',
       port: parseInt(process.env.PORT || '8443'),
       strictPort: true,
+      proxy: eventsProxy,
       // Tool files are separate from application source and must not trigger preview updates.
       watch: {
         ignored: ['**/.figma/**'],
@@ -44,6 +54,7 @@ react(),
     preview: {
       host: process.env.FIGMA_DEV_SERVER_HOST || '0.0.0.0',
       port: parseInt(process.env.PORT || '8443'),
+      proxy: eventsProxy,
     },
   }
 })

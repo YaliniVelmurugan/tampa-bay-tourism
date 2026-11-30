@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { DAYS_AHEAD, addDays, fetchEvents, toDayKey, type EventItem } from './tampaEvents'
 
 type IconName =
   | 'arrow'
@@ -40,12 +41,14 @@ const attractions = [
     category: 'WILD ENCOUNTERS',
     title: 'The Florida Aquarium',
     place: 'Channel District',
+    url: 'https://www.flaquarium.org/',
     image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85',
   },
   {
     category: 'LOCAL FLAVOR',
     title: 'Ybor City',
     place: 'Historic District',
+    url: 'https://ybor.org/',
     image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/A_bit_of_old_Spain_as_seen_at_Ybor_City%2C_Tampa%2C_Florida.jpg/1280px-A_bit_of_old_Spain_as_seen_at_Ybor_City%2C_Tampa%2C_Florida.jpg',
     imageCredit: 'https://commons.wikimedia.org/wiki/File:A_bit_of_old_Spain_as_seen_at_Ybor_City,_Tampa,_Florida.jpg',
   },
@@ -53,20 +56,49 @@ const attractions = [
     category: 'ON THE WATER',
     title: 'Riverwalk',
     place: 'Downtown Tampa',
+    url: 'https://thetampariverwalk.com/',
     image: 'https://images.unsplash.com/photo-1602088113235-229c19758e9f?auto=format&fit=crop&w=900&q=85',
   },
 ]
 
-const events = [
-  { day: '25', month: 'NOV', title: 'Tampa Bay Lightning vs. Carolina Hurricanes', location: 'Benchmark International Arena', time: '7:00 PM' },
-  { day: '25', month: 'NOV', title: 'Big Picture: Midnight Cowboy (1969)', location: 'Tampa Theatre', time: '7:00–9:00 PM' },
-  { day: '25', month: 'NOV', title: 'Movie Night at Lower Deck: The Nightmare Before Christmas', location: 'Lower Deck', time: '8:00–10:00 PM' },
-]
+const HOME_EVENT_COUNT = 6
+
+// Ongoing events that began before today are shown under today's date.
+const displayDate = (event: EventItem, todayKey: string) => {
+  const [year, month, day] = (event.startDay < todayKey ? todayKey : event.startDay).split('-').map(Number)
+  const date = new Date(year, month - 1, day)
+  return { day: String(day), month: date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase() }
+}
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [saved, setSaved] = useState<string[]>([])
   const [query, setQuery] = useState('')
+  const [events, setEvents] = useState<EventItem[]>([])
+  const [eventsStatus, setEventsStatus] = useState<'loading' | 'ready' | 'error'>('loading')
+  const [todayKey] = useState(() => toDayKey(new Date()))
+
+  // Links from other pages (e.g. /#discover) arrive before React renders the target, so scroll once it exists.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (id) document.getElementById(id)?.scrollIntoView()
+  }, [])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const now = new Date()
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+    fetchEvents(today, addDays(today, DAYS_AHEAD), controller.signal)
+      .then((items) => {
+        setEvents(items.slice(0, HOME_EVENT_COUNT))
+        setEventsStatus('ready')
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === 'AbortError') return
+        setEventsStatus('error')
+      })
+    return () => controller.abort()
+  }, [])
 
   const toggleSaved = (title: string) => {
     setSaved((current) => current.includes(title) ? current.filter((item) => item !== title) : [...current, title])
@@ -92,7 +124,7 @@ export default function App() {
 
           <nav className="hidden items-center gap-4 text-[10px] font-bold tracking-[.13em] lg:flex xl:gap-8 xl:text-[12px]">
             <a className="nav-link" href="#discover">THINGS TO DO</a>
-            <a className="nav-link" href="/events">EVENTS</a>
+            <a className="nav-link" href="#events">EVENTS</a>
             <a className="nav-link" href="/places">PLACES TO GO</a>
             <a className="nav-link" href="#plan">PLAN YOUR TRIP</a>
             <a className="nav-link" href="#about">OUR TAMPA</a>
@@ -118,7 +150,7 @@ export default function App() {
         {menuOpen && (
           <nav id="mobile-navigation" className="mx-5 rounded-2xl bg-[#f7f3ea] p-6 text-[#113b3d] shadow-2xl lg:hidden">
             {['Things to do', 'Events', 'Places to go', 'Plan your trip', 'Our Tampa'].map((item, index) => (
-              <a key={item} onClick={() => setMenuOpen(false)} href={['#discover', '/events', '/places', '#plan', '#about'][index]} className="flex items-center justify-between border-b border-[#113b3d]/10 py-4 font-bold uppercase tracking-wider">
+              <a key={item} onClick={() => setMenuOpen(false)} href={['#discover', '#events', '/places', '#plan', '#about'][index]} className="flex items-center justify-between border-b border-[#113b3d]/10 py-4 font-bold uppercase tracking-wider">
                 {item}<Icon name="chevron" className="h-4 w-4" />
               </a>
             ))}
@@ -165,8 +197,9 @@ export default function App() {
 
             <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[11px] font-bold tracking-[.14em] text-white/75">
               <span className="text-white/45">POPULAR:</span>
-              <a href="#discover" className="border-b border-white/30 pb-1 hover:text-white">RIVERWALK</a>
-              <a href="#discover" className="border-b border-white/30 pb-1 hover:text-white">YBOR CITY</a>
+              <a href="https://thetampariverwalk.com/" target="_blank" rel="noreferrer" className="border-b border-white/30 pb-1 hover:text-white">RIVERWALK</a>
+              <a href="https://ybor.org/" target="_blank" rel="noreferrer" className="border-b border-white/30 pb-1 hover:text-white">YBOR CITY</a>
+              <a href="https://www.flaquarium.org/" target="_blank" rel="noreferrer" className="border-b border-white/30 pb-1 hover:text-white">FLORIDA AQUARIUM</a>
               <a href="/events" className="border-b border-white/30 pb-1 hover:text-white">THIS WEEKEND</a>
             </div>
           </div>
@@ -187,7 +220,7 @@ export default function App() {
               </div>
               <div className="lg:pb-2">
                 <p className="max-w-xl text-base leading-7 text-[#31595a]">Thrilling rides, wild encounters, Cuban culture, and sparkling water are all part of the story. Make your own Tampa Bay adventure.</p>
-                <a href="#" className="mt-7 inline-flex items-center gap-3 text-xs font-bold tracking-[.16em] text-[#e55e3d]">VIEW ALL THINGS TO DO <Icon name="arrow" className="h-4 w-4" /></a>
+                <a href="/things-to-do" className="mt-7 inline-flex items-center gap-3 text-xs font-bold tracking-[.16em] text-[#e55e3d]">VIEW ALL THINGS TO DO <Icon name="arrow" className="h-4 w-4" /></a>
               </div>
             </div>
 
@@ -207,8 +240,13 @@ export default function App() {
                     </button>
                     <div className="absolute inset-x-0 bottom-0 p-7 text-white">
                       <p className="text-[10px] font-bold tracking-[.22em] text-[#ffcf63]">{item.category}</p>
-                      <h3 className="mt-3 font-display text-3xl">{item.title}</h3>
+                      <h3 className="mt-3 font-display text-3xl">
+                        <a href={item.url} target="_blank" rel="noreferrer" className="transition hover:text-[#ffcf63]">{item.title}</a>
+                      </h3>
                       <p className="mt-3 flex items-center gap-2 text-xs text-white/70"><Icon name="pin" className="h-4 w-4" />{item.place}</p>
+                      <a href={item.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-[10px] font-bold tracking-[.18em] text-[#ffcf63] hover:text-white">
+                        VISIT WEBSITE <Icon name="arrow" className="h-4 w-4" />
+                      </a>
                       {item.imageCredit && (
                         <a href={item.imageCredit} target="_blank" rel="noreferrer" className="mt-2 inline-block text-[8px] text-white/60 underline underline-offset-2">
                           Image: Tichnor Brothers Collection, Boston Public Library · CC BY-SA 4.0
@@ -264,23 +302,46 @@ export default function App() {
               <a href="/events" className="inline-flex items-center gap-3 text-xs font-bold tracking-[.15em] text-[#e55e3d]">SEE ALL EVENTS <Icon name="arrow" className="h-4 w-4" /></a>
             </div>
 
-            <div className="mt-12 divide-y divide-[#113b3d]/15 border-y border-[#113b3d]/15">
-              {events.map((event) => (
-                <article key={event.title} className="group grid gap-5 py-7 transition sm:grid-cols-[100px_1fr_auto] sm:items-center">
-                  <div className="flex items-baseline gap-2 sm:block">
-                    <span className="font-display text-4xl text-[#e55e3d]">{event.day}</span>
-                    <span className="ml-2 text-[10px] font-bold tracking-[.2em]">{event.month}</span>
-                  </div>
-                  <div>
-                    <h3 className="font-display text-2xl transition group-hover:text-[#e55e3d]"><a href="/events">{event.title}</a></h3>
-                    <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#31595a]"><span>{event.location}</span><span>{event.time}</span></p>
-                  </div>
-                  <a href="/events" className="grid h-11 w-11 place-items-center rounded-full border border-[#113b3d]/25 transition group-hover:border-[#e55e3d] group-hover:bg-[#e55e3d] group-hover:text-white" aria-label={`View ${event.title}`}>
-                    <Icon name="arrow" className="h-4 w-4" />
-                  </a>
-                </article>
-              ))}
-            </div>
+            {eventsStatus === 'ready' && events.length > 0 ? (
+              <div className="mt-12 divide-y divide-[#113b3d]/15 border-y border-[#113b3d]/15">
+                {events.map((event) => {
+                  const { day, month } = displayDate(event, todayKey)
+                  return (
+                    <article key={event.id} className="group grid grid-cols-[96px_1fr] gap-x-5 gap-y-4 py-6 transition sm:grid-cols-[80px_140px_1fr_auto] sm:items-center">
+                      <div className="col-span-2 flex items-baseline gap-2 sm:col-span-1 sm:block">
+                        <span className="font-display text-4xl text-[#e55e3d]">{day}</span>
+                        <span className="ml-2 text-[10px] font-bold tracking-[.2em]">{month}</span>
+                      </div>
+                      <a href={event.url} target="_blank" rel="noreferrer" className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-[#e8e2d5]" aria-label={`Details for ${event.title}`}>
+                        {event.image ? (
+                          <img src={event.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                        ) : (
+                          <span className="absolute inset-0 grid place-items-center text-[#113b3d]/30"><Icon name="calendar" className="h-8 w-8" /></span>
+                        )}
+                      </a>
+                      <div className="min-w-0">
+                        <h3 className="font-display text-xl leading-tight transition group-hover:text-[#e55e3d] sm:text-2xl">
+                          <a href={event.url} target="_blank" rel="noreferrer">{event.title}</a>
+                        </h3>
+                        <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#31595a]"><span>{event.venue}</span><span>{event.time}</span>{event.price && <span>{event.price}</span>}</p>
+                      </div>
+                      <a href={event.url} target="_blank" rel="noreferrer" className="hidden h-11 w-11 place-items-center rounded-full border border-[#113b3d]/25 transition group-hover:border-[#e55e3d] group-hover:bg-[#e55e3d] group-hover:text-white sm:grid" aria-label={`More about ${event.title}`}>
+                        <Icon name="arrow" className="h-4 w-4" />
+                      </a>
+                    </article>
+                  )
+                })}
+              </div>
+            ) : (
+              <div className="mt-12 border-y border-[#113b3d]/15 py-12 text-center">
+                <p className="font-display text-2xl">
+                  {eventsStatus === 'loading' ? 'Loading upcoming events…' : eventsStatus === 'error' ? 'Events are taking a break' : 'No upcoming events right now'}
+                </p>
+                {eventsStatus !== 'loading' && (
+                  <a href="/events" className="mt-4 inline-flex items-center gap-2 text-xs font-bold tracking-[.15em] text-[#e55e3d]">BROWSE THE EVENTS PAGE <Icon name="arrow" className="h-4 w-4" /></a>
+                )}
+              </div>
+            )}
           </div>
         </section>
       </main>
