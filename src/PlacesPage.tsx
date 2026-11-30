@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import NatureSection from "./NatureSection";
 import RestaurantsSection from "./RestaurantsSection";
+import ThemeParksSection from "./ThemeParksSection";
 
 type IconName = "arrow" | "chevron" | "menu" | "pin" | "search" | "wave" | "x";
 
@@ -313,9 +314,12 @@ export default function PlacesPage({
           <RestaurantsSection />
         )}
 
+        {selectedCategory === "Theme parks" && <ThemeParksSection />}
+
         {selectedCategory &&
           selectedCategory !== "Nature" &&
-          selectedCategory !== "Restaurants" && (
+          selectedCategory !== "Restaurants" &&
+          selectedCategory !== "Theme parks" && (
             <section className="px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
               <div className="mx-auto max-w-[3144px] rounded-2xl border border-[#113b3d]/12 bg-white p-8 text-center">
                 <h2 className="font-display text-3xl">{selectedCategory}</h2>
