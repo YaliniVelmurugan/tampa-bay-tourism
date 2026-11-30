@@ -1,41 +1,120 @@
-# figma-make-app
+# Tampa Bay Tourism
 
-React + Vite + Tailwind CSS project running inside Figma Make.
+A marketing / visitor-guide website for Tampa Bay, Florida. React 19 + Vite + Tailwind CSS v4,
+built and previewed inside **Figma Make**, shipped as a static site. (`CLAUDE.md` is just `@AGENTS.md`,
+so this file is the single brief for every agent.)
 
-## Development Server
+## Commands
 
-A Vite development server is **already running** on `$PORT` (default 8443). You don't need to start it manually.
+- `pnpm dev` — Vite dev server. **Inside Figma Make it is already running** on `$PORT` (default 8443);
+  don't start a second one. Outside Figma Make, run it yourself.
+- `pnpm build` — production build into `dist/`
+- `pnpm preview` — serve `dist/` (keeps the events proxy, see below)
+- `pnpm format` — oxfmt
 
-- Preview URL: The user can access the running app through the preview panel
-- Hot reload: Changes to source files are reflected immediately
+Toolchain is pinned in `.mise.toml`: Node 22, pnpm 10.34.3. There is a stale `package-lock.json`
+beside `pnpm-lock.yaml`; **pnpm is the package manager**. There are no tests and no lint config —
+verify changes by loading the affected page.
 
-## Project Structure
+## History note (read this first)
 
-This is the canonical project structure. Start with task-relevant files below. Only follow imports or inspect other files when required, when a documented path is missing, or when the repository contradicts this guide.
+A `git reset --hard` back to `2236cb2` discarded two commits whose files the remaining source still
+imported, so `main` would not build. `src/ThingsToDoPage.tsx` (from `dc7034e`) and `src/tampaEvents.ts`
+(from `fbf945e`) have been restored into the working tree; they are not committed yet.
 
-- `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
-- `src/App.tsx` - Primary application component and the usual starting point for UI work
-- `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
-- `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
-- `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
-- `vite.config.ts` - Vite configuration with React, Tailwind CSS v4, and Figma Make plugins plus the `@` alias for `src`
-- `.mise.toml` - Toolchain versions for Node.js and pnpm
+Those two commits are still reachable as dangling objects (`git show dc7034e`, `git show fbf945e`) and
+hold work that is **not** in `main`: a `README.md` documenting every page and the events feed — which
+`todo.md` already links to — plus a different `EventsPage`/`HomePage` split and a `vite.config.ts`
+without the events proxy. Recover from them deliberately, not wholesale; they expire with `git gc`.
 
-## Dependencies
+## Structure
 
-- Runtime: React 19 and React DOM 19
-- Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
-- Build tooling: Vite 8, TypeScript 5.7, and `@vitejs/plugin-react`
-- Formatting: oxfmt
+- `index.html` — Vite shell with `#root` and `figma:` comment markers (Figma injects title/lang/head)
+- `src/main.tsx` — mounts `App` in StrictMode, imports `src/index.css`
+- `src/App.tsx` — **the router** (see below)
+- `src/HomePage.tsx` — landing page; its sections are anchors: `#discover`, `#plan`, `#events`, `#about`
+- `src/EventsPage.tsx` — `/events`, live event feed with search, date filter, free-only, list/calendar views
+- `src/PlacesPage.tsx` — `/places` and `/places/:category`; renders the category grid and one section component
+- `src/NatureSection.tsx`, `src/RestaurantsSection.tsx`, `src/ThemeParksSection.tsx` — per-category listings
+- `src/ThingsToDoPage.tsx` — `/things-to-do`, the top-10 list and "Family fun & adventures"; self-contained
+  (its attraction data, icons and Wikimedia photo credits are inline, not in `src/resources/`)
+- `src/tampaEvents.ts` — shared events module: `EventItem`, `fetchEvents`, `DAYS_AHEAD`, date helpers
+- `src/resources/*.json` — the venue data (`restaurants.json`, `themeParks.json`)
+- `src/restaurantData.ts`, `src/themeParkData.ts` — typed loaders + runtime validation
+- `src/restaurantImageCredits.ts` — photo credit records keyed by id
+- `src/index.css` — Tailwind entry, `@theme` tokens, global `@layer base` / `@layer components`
+- `public/images/...` — photos served from the site root
+- `vite.config.ts` — React, Tailwind, the events proxy, and several Figma Make plugins
+- `.figma/` — Figma Make scripts and site config; committed on purpose, don't hand-edit
+- `.claude/skills/tampa-website-migration-redesign/` — project skill for redesign / migration work
+- `skills.md` — project conventions (address links, data-driven place categories)
+- `todo.md` — outstanding content and data fixes
 
-## Styling
+## Routing
 
-This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin configured in `vite.config.ts`. `src/index.css` imports Tailwind with `@import 'tailwindcss';`. Use Tailwind utility classes directly in JSX and put global CSS or Tailwind v4 theme customization in `src/index.css`. This scaffold does not need a Tailwind config file or PostCSS config.
+There is no router library. `App.tsx` reads `window.location.pathname`, strips trailing slashes and
+switches on it: `/events`, `/things-to-do`, `/places`, `/places/<category-slug>`, everything else → home.
+Category slugs are mapped to display names (`theme-parks` → `Theme parks`) inside `App.tsx`.
 
-`src/main.tsx` imports `src/index.css`, so global font wiring belongs in `src/index.css`. Keep CSS `@import` statements first, then add any `@font-face` rules and font-family defaults there.
+Navigation is plain `<a href>` — full page loads, not client-side transitions. Cross-page links to home
+sections use `/#discover`, `/#events`, etc.
 
-Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascade layer overrides every layer regardless of specificity. Put global element styles, such as resets and defaults for `body`, headings, `button`, or `input`, inside `@layer base { ... }` so utility classes on those elements still apply. Tailwind's Preflight already applies `box-sizing: border-box`, removes default margins, and sets `font: inherit` on form controls, so do not repeat those rules.
+To add a page: create the component, add a branch in `App.tsx`, and link it from the headers/footers of
+the other pages (each page has its own copy of the nav — keep them in sync).
+
+## Data pattern
+
+Venue listings are data, not JSX. Follow `restaurantData.ts`:
+
+1. Records live in a JSON file under `src/resources/`.
+2. A sibling `*Data.ts` imports the JSON, declares the `type`, and validates **every** record at module
+   load with hand-written type guards, throwing with the offending index if the data is malformed.
+3. Allowed values (food categories, neighbourhood areas, park types) are `as const` arrays that double as
+   the filter options in the UI.
+4. A section component renders the list with search and the filters that help.
+
+Each record carries a description, official `url`, and full `address`. Keep image source, creator and
+licence with the data (`themeParks.json` fields, or `restaurantImageCredits.ts` for restaurants) and show
+the attribution in the UI.
 
 ## Address links
 
-Whenever the UI displays a physical address, make the address clickable and link it to Google Maps using a URL-encoded address query (for example, `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`). If a map icon appears beside the address, include it in the same link. Open external Google Maps links in a new tab with `target="_blank"` and `rel="noreferrer"`.
+Whenever the UI shows a physical address, make it a link to Google Maps with a URL-encoded query:
+`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`. If a map icon sits beside
+the address, put it inside the same link. External map links open with `target="_blank" rel="noreferrer"`.
+
+## Live events
+
+`src/tampaEvents.ts` (shared by the home page and `/events`) fetches `/api/tampa-events`, which `vite.config.ts` proxies to That's So Tampa's WordPress
+Tribe Events API (`https://thatssotampa.com/wp-json/tribe/events/v1/events`) because that API sends no CORS
+headers. The proxy exists in `server` **and** `preview`, so it works under `pnpm dev` and `pnpm preview`
+only — a plain static deploy of `dist/` has no proxy and the feed will fail. The page has loading / error
+states; requests are aborted via `AbortController` on unmount.
+
+## Styling
+
+Tailwind CSS v4 through `@tailwindcss/vite` — no `tailwind.config` and no PostCSS config. `src/index.css`
+imports the Google fonts, then `tailwindcss`, then lists top-level pages with `@source` (Tailwind also
+auto-detects `src/`, so these are belt-and-braces; add new pages to the list to match the convention).
+
+- Fonts: `DM Sans` (`--font-sans`), `DM Serif Display` (`--font-display`, via the `.font-display` class)
+- Palette used throughout the JSX as arbitrary values: deep teals `#113b3d`, `#0d3d3e`, `#082f31`;
+  cream background `#f7f3ea`; gold accent `#ffcf63`; coral eyebrow `#e55e3d`
+- Shared component classes in `index.css`: `.nav-link` (animated underline), `.eyebrow` (rule + label)
+- Global element styles go in `@layer base` so utilities still win; Preflight already handles resets
+- `prefers-reduced-motion` is honoured globally — don't reintroduce unconditional animation
+
+Layouts are mobile-first with a `max-w-[1440px]` centred container and `px-5 sm:px-8 lg:px-12` gutters;
+mobile nav is a toggled panel, desktop nav appears at `lg:`.
+
+## Conventions and gotchas
+
+- TypeScript is `strict`; `@/*` is aliased to `src/*` (rarely used — most imports are relative).
+- Formatting is inconsistent across files (some use semicolons and double quotes, others don't). Match the
+  file you are editing rather than reformatting it.
+- `.gitattributes` routes images, video and other binaries through **Git LFS**.
+- `Tampa_Bay_Tourism_Slideshow.avi` (16 MB) sits untracked at the repo root; don't commit it casually.
+- `.figma/make/site.json` sets `robots.index: false` — the site is not meant to be indexed yet.
+- Figma Make plugins in `vite.config.ts` (error-overlay replay, refresh-boundary fallback, stories kit,
+  site configuration) are platform infrastructure; leave them in place.
+- Remote is `github.com/YaliniVelmurugan/tampa-bay-tourism`, branch `main`.
