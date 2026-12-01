@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { siteImageCredits } from './siteImageCredits'
+import { creditLabel } from './thingsToDoImageCredits'
 
 export type SiteIconName =
   | 'arrow'
@@ -40,6 +42,21 @@ const navItems = [
 ] as const
 
 /** The first thing a keyboard reaches on the page: it jumps the header nav. */
+/** The "Photo: creator · licence" badge for the banner photo; place it inside the hero `<section>`. */
+export function HeroCredit() {
+  const credit = siteImageCredits.tampaHero
+  return (
+    <a
+      href={credit.sourceUrl}
+      target="_blank"
+      rel="noreferrer"
+      className="absolute bottom-1.5 right-3 z-10 rounded-full bg-black/55 px-2.5 py-1 text-[9px] text-white/90 backdrop-blur transition hover:text-white"
+    >
+      Photo: {creditLabel(credit)}
+    </a>
+  )
+}
+
 export function SkipLink() {
   return (
     <a

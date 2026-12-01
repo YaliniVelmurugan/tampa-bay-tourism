@@ -34,7 +34,8 @@ without the events proxy. Recover from them deliberately, not wholesale; they ex
 - `src/App.tsx` — **the router** (see below)
 - `src/HomePage.tsx` — landing page; its sections are anchors: `#discover`, `#plan`, `#events`, `#about`
 - `src/EventsPage.tsx` — `/events`, live event feed with search, date filter, free-only, list/calendar views
-- `src/PlacesPage.tsx` — `/places` and `/places/:category`; renders the category grid and one section component
+- `src/PlacesPage.tsx` — `/places` and `/places/:category`; renders the category grid and one section component;
+  only categories in `listedPlaceCategories` (`placeCategoryData.ts`) appear in the grid and in the home page's "Places to go" block (Shopping, Entertainment and Family fun are hidden until built)
 - `src/NatureSection.tsx`, `src/RestaurantsSection.tsx`, `src/ThemeParksSection.tsx`, `src/HospitalitySection.tsx` — per-category listings
   (presentation only; each reads its records from a loader)
 - `src/ThingsToDoPage.tsx` — `/things-to-do`, the top-10 list and "Family fun & adventures"
@@ -53,7 +54,9 @@ without the events proxy. Recover from them deliberately, not wholesale; they ex
 - `src/thingsToDoData.ts`, `src/restaurantData.ts`, `src/themeParkData.ts`, `src/natureData.ts`, `src/hotelData.ts`,
   `src/placeCategoryData.ts` — typed loaders + runtime validation, one per JSON file
 - `src/restaurantImageCredits.ts` — photo credit records keyed by id
-- `src/siteImageCredits.ts` — photos belonging to the site rather than a listing (the home-page skyline)
+- `src/siteImageCredits.ts` — photos belonging to the site rather than a listing: the banner photo (`tampaHero`, served
+  from `public/images/tampa-hero.jpg`, shown with a `HeroCredit` badge on Home, Events, Things to do and Places) and
+  the home-page skyline. Every photo on the site must have a record here or in another credit module
 - `src/SitePage.tsx` — the shared chrome: `SkipLink`, the solid header, `SiteFooter` and the `SitePage` shell
 - `src/siteMeta.ts` — the per-page title, description, Open Graph tags and canonical link
 - `src/searchIndex.ts` — one searchable index over every listing and section, with the ranking

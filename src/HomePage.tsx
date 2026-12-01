@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { DAYS_AHEAD, addDays, fetchEvents, toDayKey, type EventItem } from './tampaEvents'
-import { SiteFooter, SkipLink } from './SitePage'
+import { HeroCredit, SiteFooter, SkipLink } from './SitePage'
+import { listedPlaceCategories, placeCategorySlug } from './placeCategoryData'
 import { useMyTrip } from './myTrip'
 import { siteImageCredits } from './siteImageCredits'
 import { creditLabel, thingsToDoImageCredits, type ThingsToDoImageCreditId } from './thingsToDoImageCredits'
@@ -130,7 +131,7 @@ export default function App() {
           <nav className="hidden items-center gap-4 text-[10px] font-bold tracking-[.13em] lg:flex xl:gap-8 xl:text-[12px]">
             <a className="nav-link" href="#discover">THINGS TO DO</a>
             <a className="nav-link" href="#events">EVENTS</a>
-            <a className="nav-link" href="/places">PLACES TO GO</a>
+            <a className="nav-link" href="#places">PLACES TO GO</a>
             <a className="nav-link" href="#plan">PLAN YOUR TRIP</a>
             <a className="nav-link" href="#about">OUR TAMPA</a>
           </nav>
@@ -154,8 +155,8 @@ export default function App() {
 
         {menuOpen && (
           <nav id="mobile-navigation" className="mx-5 rounded-2xl bg-[#f7f3ea] p-6 text-[#113b3d] shadow-2xl lg:hidden">
-            {['Things to do', 'Events', 'Places to go', 'Plan your trip', 'Our Tampa'].map((item, index) => (
-              <a key={item} onClick={() => setMenuOpen(false)} href={['#discover', '#events', '/places', '#plan', '#about'][index]} className="flex items-center justify-between border-b border-[#113b3d]/10 py-4 font-bold uppercase tracking-wider">
+            {['Things to do', 'Events', 'Places to go', 'Plan your trip', 'Our Tampa', 'My trip'].map((item, index) => (
+              <a key={item} onClick={() => setMenuOpen(false)} href={['#discover', '#events', '#places', '#plan', '#about', '/trip'][index]} className="flex items-center justify-between border-b border-[#113b3d]/10 py-4 font-bold uppercase tracking-wider">
                 {item}<Icon name="chevron" className="h-4 w-4" />
               </a>
             ))}
@@ -166,10 +167,11 @@ export default function App() {
       <main id="main">
         <section className="hero relative flex min-h-[420px] items-end overflow-hidden px-5 pb-8 pt-[6.5rem] text-white sm:px-8 lg:min-h-[460px] lg:px-12 lg:pb-10">
           <div className="absolute inset-0">
-            <img src="/images/tampa-waterfront.png" alt="Downtown Tampa waterfront glowing at sunset" className="h-full w-full object-cover" />
+            <img src={siteImageCredits.tampaHero.src} alt={siteImageCredits.tampaHero.alt} className="h-full w-full object-cover object-[70%_50%]" />
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,42,44,.78)_0%,rgba(7,37,39,.32)_50%,rgba(4,27,30,.12)_100%)]" />
             <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(5,32,34,.62)_0%,transparent_48%,rgba(3,24,26,.35)_100%)]" />
           </div>
+          <HeroCredit />
 
           <div className="relative z-10 mx-auto w-full max-w-[1344px]">
             <div className="mb-5 flex items-center gap-3 text-[11px] font-bold tracking-[.24em] text-[#ffd876]">
@@ -232,7 +234,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="discover">
+        <section id="discover" className="px-5 pb-20 pt-16 sm:px-8 lg:px-12 lg:pb-24 lg:pt-20">
           <div className="mx-auto max-w-[1344px]">
             <div className="grid gap-10 lg:grid-cols-[.85fr_1.15fr] lg:items-end">
               <div>
@@ -367,6 +369,37 @@ export default function App() {
             )}
           </div>
         </section>
+
+        <section id="places" className="bg-white/45 px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+          <div className="mx-auto max-w-[1344px]">
+            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+              <div>
+                <p className="eyebrow">WHERE TO NEXT</p>
+                <h2 className="mt-4 font-display text-5xl transition hover:text-[#e55e3d] sm:text-6xl">
+                  <a href="/places">Places to go.</a>
+                </h2>
+              </div>
+              <a href="/places" className="inline-flex items-center gap-3 text-xs font-bold tracking-[.15em] text-[#e55e3d]">SEE ALL PLACES <Icon name="arrow" className="h-4 w-4" /></a>
+            </div>
+
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {listedPlaceCategories.map((category) => (
+                <a
+                  key={category.name}
+                  href={`/places/${placeCategorySlug(category.name)}`}
+                  className="group overflow-hidden rounded-[1.35rem] border border-[#113b3d]/12 bg-white/65 transition duration-300 hover:-translate-y-1 hover:border-[#e55e3d]/50 hover:shadow-[0_18px_40px_rgba(17,59,61,.09)]"
+                >
+                  <div className="relative h-40 overflow-hidden bg-[#d8dfd9]">
+                    <img src={category.image} alt={category.imageAlt} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                    <span className="absolute bottom-2 left-2 rounded-full bg-[#082f31]/85 px-2.5 py-1 text-[9px] font-medium text-white">Photo: {category.credit}</span>
+                  </div>
+                  <h3 className="px-6 py-5 font-display text-3xl tracking-[-.02em] transition group-hover:text-[#e55e3d]">{category.name}</h3>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="about" className="bg-[#082f31] px-5 pb-16 pt-16 text-white sm:px-8 lg:px-12">
           <div className="mx-auto grid max-w-[1344px] gap-12 lg:grid-cols-[1.2fr_.8fr]">
             <div>
@@ -398,8 +431,8 @@ export default function App() {
               </div>
               <p className="mt-3 text-xs leading-5 text-white/55" role="status">
                 {signedUp
-                  ? 'Thanks — you are on the list. We only use your address for the newsletter, and you can leave at any time.'
-                  : 'One email a month. We never pass your address on; see our privacy page.'}
+                  ? 'Thanks for your interest. This newsletter sign-up is a preview, so your address was not saved or sent anywhere.'
+                  : 'Preview only: we do not store or send your address. See our privacy page.'}
               </p>
             </form>
           </div>

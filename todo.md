@@ -7,7 +7,8 @@
 - Review the Things to Do descriptions and local tips for accuracy.
 - Decide whether the EVENTS nav link on the Events, Places and Things to Do pages should go to `/#events` (home "What's happening") or stay on `/events`.
 - Fill in SITE_EMAIL in src/InfoPage.tsx, or leave it empty: the contact page only offers a mailbox when it is set.
-- Clean up the test data in src/resources/restaurants.json: one listing is named "Columbia Restaurant-test" with neighbourhood "Ybor City :)".
+- Build listings for Shopping, Entertainment and Family fun. They are hidden from the `/places` grid until they have a section; add each name to `listedCategoryNames` in `src/placeCategoryData.ts` when it is ready. (`/places/<slug>` still shows the "check back soon" page if someone opens it directly.)
+- The newsletter form on the home page is a preview that stores nothing. Connect it to a real mailing list, or keep the wording honest.
 - Raise the contrast of the smallest captions (text-white/55 and text-white/60 over the teal) to meet 4.5:1, and update the "what is not finished" list on /accessibility once done.
 - Download the hotlinked Wikimedia photos into public/images/ and point the credit modules at the local copies.
 - Split the bundle per route: all pages ship in one 380 KB chunk.

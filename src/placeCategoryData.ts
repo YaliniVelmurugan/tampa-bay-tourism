@@ -36,3 +36,17 @@ export const placeCategories: PlaceCategory[] = placeCategoryData.map((category,
 
   return category;
 });
+
+/**
+ * The categories that have a listings section. The rest (Shopping, Entertainment, Family fun) stay out
+ * of the /places grid and the home page's "Places to go" block until they have real listings; add a name
+ * here when its section is built.
+ */
+const listedCategoryNames: ReadonlySet<string> = new Set(["Restaurants", "Theme parks", "Nature", "Hospitality"]);
+
+export const listedPlaceCategories: PlaceCategory[] = placeCategories.filter((category) =>
+  listedCategoryNames.has(category.name),
+);
+
+/** The /places/<slug> address for a category name. */
+export const placeCategorySlug = (name: string) => name.toLowerCase().replace(/\s+/g, "-");

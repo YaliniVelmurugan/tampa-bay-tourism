@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { attractions, familyAdventures, type Attraction } from './thingsToDoData'
 import { creditLabel, thingsToDoImageCredits } from './thingsToDoImageCredits'
 import { useMyTrip } from './myTrip'
-import { SiteFooter, SkipLink } from './SitePage'
+import { HeroCredit, SiteFooter, SkipLink } from './SitePage'
+import { siteImageCredits } from './siteImageCredits'
 
 type IconName = 'arrow' | 'chevron' | 'compass' | 'heart' | 'menu' | 'pin' | 'wave' | 'x'
 
@@ -145,6 +146,7 @@ export default function ThingsToDoPage() {
               ['Places to go', '/places'],
               ['Plan your trip', '/#plan'],
               ['Our Tampa', '/#about'],
+              ['My trip', '/trip'],
             ].map(([label, href]) => (
               <a key={label} onClick={() => setMenuOpen(false)} href={href} className="flex items-center justify-between border-b border-[#113b3d]/10 py-4 font-bold uppercase tracking-wider">
                 {label}<Icon name="chevron" className="h-4 w-4" />
@@ -157,10 +159,11 @@ export default function ThingsToDoPage() {
       <main id="main">
         <section className="hero relative flex min-h-[420px] items-end overflow-hidden px-5 pb-8 pt-[6.5rem] text-white sm:px-8 lg:min-h-[460px] lg:px-12 lg:pb-10">
           <div className="absolute inset-0">
-            <img src="/images/tampa-waterfront.png" alt="" className="h-full w-full object-cover object-center" />
+            <img src={siteImageCredits.tampaHero.src} alt="" className="h-full w-full object-cover object-[70%_50%]" />
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,42,44,.78)_0%,rgba(7,37,39,.32)_50%,rgba(4,27,30,.12)_100%)]" />
             <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(5,32,34,.62)_0%,transparent_48%,rgba(3,24,26,.35)_100%)]" />
           </div>
+          <HeroCredit />
           <div className="relative z-10 mx-auto w-full max-w-[1344px]">
             <p className="flex items-center gap-3 text-[10px] font-bold tracking-[.24em] text-[#ffcf63]"><span className="h-px w-8 bg-[#ffcf63]" />TOP 10 THINGS TO DO</p>
             <h1 className="mt-4 max-w-3xl font-display text-[clamp(2.6rem,5vw,4.25rem)] leading-[.85] tracking-[-.04em]">The best of<br /><span className="italic text-[#ffcf63]">Tampa Bay.</span></h1>

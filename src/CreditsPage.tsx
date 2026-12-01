@@ -2,7 +2,7 @@ import SitePage, { SiteIcon } from './SitePage'
 import { hotels } from './hotelData'
 import { naturePlaces } from './natureData'
 import { restaurantImageCredits } from './restaurantImageCredits'
-import { siteImageCredits } from './siteImageCredits'
+import { siteImageCredits, type SiteImageCreditId } from './siteImageCredits'
 import { themeParks } from './themeParkData'
 import { thingsToDoImageCredits } from './thingsToDoImageCredits'
 
@@ -22,6 +22,12 @@ type Credit = {
 }
 
 type CreditGroup = { heading: string; note: string; credits: Credit[] }
+
+/** Where each site photo appears, so the credits list says so. */
+const siteImageUsedOn: Record<SiteImageCreditId, string> = {
+  tampaHero: 'Banner on Home, Events, Things to do and Places',
+  tampaSkyline: 'Home · Your trip, made easy',
+}
 
 const groups: CreditGroup[] = [
   {
@@ -88,16 +94,19 @@ const groups: CreditGroup[] = [
       })),
   },
   {
-    heading: 'Home page',
+    heading: 'Site banners',
     note: 'Photographs used by the site itself rather than by one listing.',
-    credits: Object.values(siteImageCredits).map((credit) => ({
-      title: credit.title,
-      creator: credit.creator,
-      license: credit.license,
-      licenseUrl: credit.licenseUrl,
-      sourceUrl: credit.sourceUrl,
-      usedOn: 'Home',
-    })),
+    credits: (Object.keys(siteImageCredits) as SiteImageCreditId[]).map((id) => {
+      const credit = siteImageCredits[id]
+      return {
+        title: credit.title,
+        creator: credit.creator,
+        license: credit.license,
+        licenseUrl: credit.licenseUrl,
+        sourceUrl: credit.sourceUrl,
+        usedOn: siteImageUsedOn[id],
+      }
+    }),
   },
 ]
 

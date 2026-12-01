@@ -3,8 +3,9 @@ import HospitalitySection from "./HospitalitySection";
 import NatureSection from "./NatureSection";
 import RestaurantsSection from "./RestaurantsSection";
 import ThemeParksSection from "./ThemeParksSection";
-import { SiteFooter, SkipLink } from "./SitePage";
-import { placeCategories } from "./placeCategoryData";
+import { HeroCredit, SiteFooter, SkipLink } from "./SitePage";
+import { siteImageCredits } from "./siteImageCredits";
+import { listedPlaceCategories, placeCategorySlug } from "./placeCategoryData";
 
 type IconName = "arrow" | "chevron" | "menu" | "pin" | "search" | "wave" | "x";
 
@@ -140,6 +141,7 @@ export default function PlacesPage({
               ["Places to go", "/places"],
               ["Plan your trip", "/#plan"],
               ["Our Tampa", "/#about"],
+              ["My trip", "/trip"],
             ].map(([label, href]) => (
               <a
                 key={label}
@@ -160,10 +162,11 @@ export default function PlacesPage({
           <>
             <section className="hero relative flex min-h-[420px] items-end overflow-hidden px-5 pb-8 pt-[6.5rem] text-white sm:px-8 lg:min-h-[460px] lg:px-12 lg:pb-10">
               <div className="absolute inset-0">
-                <img src="/images/tampa-waterfront.png" alt="" className="h-full w-full object-cover" />
+                <img src={siteImageCredits.tampaHero.src} alt="" className="h-full w-full object-cover object-[70%_50%]" />
                 <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,42,44,.78)_0%,rgba(7,37,39,.32)_55%,rgba(4,27,30,.12)_100%)]" />
                 <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(5,32,34,.68)_0%,transparent_60%,rgba(3,24,26,.35)_100%)]" />
               </div>
+              <HeroCredit />
               <div className="relative z-10 mx-auto w-full max-w-[1344px]">
                 <p className="mb-5 flex items-center gap-3 text-[11px] font-bold tracking-[.24em] text-[#ffd876]">
                   <span className="h-px w-10 bg-[#ffd876]" />
@@ -186,9 +189,7 @@ export default function PlacesPage({
               </div>
             </section>
 
-            <section
-              id="categories"
-            >
+            <section id="categories" className="px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
               <div className="mx-auto max-w-[1144px]">
                 <div className="max-w-3xl">
                   <p className="eyebrow">FIND YOUR TAMPA</p>
@@ -198,8 +199,8 @@ export default function PlacesPage({
                   </h2>
                 </div>
 
-                <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {placeCategories.map((category) => {
+                <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {listedPlaceCategories.map((category) => {
                     const cardClassName =
                       "group overflow-hidden rounded-[1.35rem] border border-[#113b3d]/12 bg-white/65 text-left transition duration-300 hover:-translate-y-1 hover:border-[#e55e3d]/50 hover:shadow-[0_18px_40px_rgba(17,59,61,.09)]";
                     const cardContent = (
@@ -225,7 +226,7 @@ export default function PlacesPage({
                     return (
                       <a
                         key={category.name}
-                        href={`/places/${category.name.toLowerCase().replace(/\s+/g, "-")}`}
+                        href={`/places/${placeCategorySlug(category.name)}`}
                         className={`${cardClassName} ${
                           selectedCategory === category.name
                             ? "border-[#e55e3d] bg-white shadow-[0_18px_40px_rgba(17,59,61,.09)]"
