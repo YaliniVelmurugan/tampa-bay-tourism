@@ -35,7 +35,7 @@ without the events proxy. Recover from them deliberately, not wholesale; they ex
 - `src/HomePage.tsx` — landing page; its sections are anchors: `#discover`, `#plan`, `#events`, `#about`
 - `src/EventsPage.tsx` — `/events`, live event feed with search, date filter, free-only, list/calendar views
 - `src/PlacesPage.tsx` — `/places` and `/places/:category`; renders the category grid and one section component
-- `src/NatureSection.tsx`, `src/RestaurantsSection.tsx`, `src/ThemeParksSection.tsx` — per-category listings
+- `src/NatureSection.tsx`, `src/RestaurantsSection.tsx`, `src/ThemeParksSection.tsx`, `src/HospitalitySection.tsx` — per-category listings
   (presentation only; each reads its records from a loader)
 - `src/ThingsToDoPage.tsx` — `/things-to-do`, the top-10 list and "Family fun & adventures"
   (its attraction data and icons are inline, not in `src/resources/`)
@@ -49,8 +49,8 @@ without the events proxy. Recover from them deliberately, not wholesale; they ex
 - `src/WeatherCard.tsx` — the "Right now in Tampa" card that reads it
 - `src/TripEssentials.tsx` — the four "Good to know" blocks and the resources each one opens
 - `src/resources/*.json` — **all listing data**: `thingsToDo.json`, `familyAdventures.json`, `restaurants.json`,
-  `themeParks.json`, `nature.json`, `placeCategories.json`
-- `src/thingsToDoData.ts`, `src/restaurantData.ts`, `src/themeParkData.ts`, `src/natureData.ts`,
+  `themeParks.json`, `nature.json`, `hotels.json`, `placeCategories.json`
+- `src/thingsToDoData.ts`, `src/restaurantData.ts`, `src/themeParkData.ts`, `src/natureData.ts`, `src/hotelData.ts`,
   `src/placeCategoryData.ts` — typed loaders + runtime validation, one per JSON file
 - `src/restaurantImageCredits.ts` — photo credit records keyed by id
 - `src/siteImageCredits.ts` — photos belonging to the site rather than a listing (the home-page skyline)

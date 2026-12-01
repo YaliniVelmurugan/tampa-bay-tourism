@@ -3,11 +3,12 @@
 // page, because they come from a feed rather than from here.
 
 import { attractions, familyAdventures } from './thingsToDoData'
+import { hotels } from './hotelData'
 import { naturePlaces } from './natureData'
 import { restaurants } from './restaurantData'
 import { themeParks } from './themeParkData'
 
-export type SearchResultKind = 'Thing to do' | 'Restaurant' | 'Theme park' | 'Nature' | 'Page'
+export type SearchResultKind = 'Thing to do' | 'Restaurant' | 'Theme park' | 'Nature' | 'Stay' | 'Page'
 
 export type SearchResult = {
   id: string
@@ -130,6 +131,17 @@ export const searchIndex: SearchResult[] = [
     href: '/places/nature',
     address: place.address,
     keywords: 'park trail outdoors wildlife springs beach',
+  })),
+  ...hotels.map((hotel) => ({
+    id: `stay-${slug(hotel.name)}`,
+    kind: 'Stay' as const,
+    title: hotel.name,
+    category: hotel.neighborhood,
+    description: hotel.description,
+    href: '/places/hospitality',
+    address: hotel.address,
+    url: hotel.url,
+    keywords: `${hotel.type} ${hotel.area} hotel resort stay accommodation lodging where to stay`,
   })),
   ...sitePages,
 ]

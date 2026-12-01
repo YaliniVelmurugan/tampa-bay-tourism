@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import HospitalitySection from "./HospitalitySection";
 import NatureSection from "./NatureSection";
 import RestaurantsSection from "./RestaurantsSection";
 import ThemeParksSection from "./ThemeParksSection";
@@ -270,10 +271,13 @@ export default function PlacesPage({
 
         {selectedCategory === "Theme parks" && <ThemeParksSection />}
 
+        {selectedCategory === "Hospitality" && <HospitalitySection />}
+
         {selectedCategory &&
           selectedCategory !== "Nature" &&
           selectedCategory !== "Restaurants" &&
-          selectedCategory !== "Theme parks" && (
+          selectedCategory !== "Theme parks" &&
+          selectedCategory !== "Hospitality" && (
             <section className="px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
               <div className="mx-auto max-w-[3144px] rounded-2xl border border-[#113b3d]/12 bg-white p-8 text-center">
                 <h1 className="font-display text-3xl">{selectedCategory}</h1>

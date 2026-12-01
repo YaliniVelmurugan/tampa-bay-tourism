@@ -1,4 +1,5 @@
 import SitePage, { SiteIcon } from './SitePage'
+import { hotels } from './hotelData'
 import { naturePlaces } from './natureData'
 import { restaurantImageCredits } from './restaurantImageCredits'
 import { siteImageCredits } from './siteImageCredits'
@@ -71,6 +72,20 @@ const groups: CreditGroup[] = [
       sourceUrl: place.imageSource,
       usedOn: 'Places to go · Nature',
     })),
+  },
+  {
+    heading: 'Hospitality',
+    note: 'Photographs on the Hospitality category page. A hotel with no freely licensed photo shows a plain panel instead, so it has no entry here.',
+    credits: hotels
+      .filter((hotel) => hotel.image)
+      .map((hotel) => ({
+        title: hotel.imageAlt,
+        creator: hotel.imageCredit,
+        license: hotel.imageLicense,
+        licenseUrl: hotel.licenseUrl,
+        sourceUrl: hotel.imageSource,
+        usedOn: 'Places to go · Hospitality',
+      })),
   },
   {
     heading: 'Home page',
