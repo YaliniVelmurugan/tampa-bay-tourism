@@ -68,7 +68,7 @@ const attractions: { category: string; title: string; place: string; url: string
   },
 ]
 
-const HOME_EVENT_COUNT = 6
+const HOME_EVENT_COUNT = 8
 
 // Ongoing events that began before today are shown under today's date.
 const displayDate = (event: EventItem, todayKey: string) => {
@@ -323,7 +323,7 @@ export default function App() {
             </div>
 
             {eventsStatus === 'ready' && events.length > 0 ? (
-              <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {events.map((event) => {
                   const { day, month } = displayDate(event, todayKey)
                   return (
