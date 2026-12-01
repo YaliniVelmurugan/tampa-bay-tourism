@@ -1,5 +1,5 @@
 import SitePage, { SiteIcon } from './SitePage'
-import { naturePlaces } from './NatureSection'
+import { naturePlaces } from './natureData'
 import { restaurantImageCredits } from './restaurantImageCredits'
 import { siteImageCredits } from './siteImageCredits'
 import { themeParks } from './themeParkData'

@@ -1,0 +1,91 @@
+[
+  {
+    "title": "Busch Gardens Tampa Bay",
+    "category": "THRILLS",
+    "description": "Record-setting roller coasters share the park with African-themed animal habitats, live shows, and seasonal festivals.",
+    "highlight": "Ride Iron Gwazi, one of the tallest hybrid coasters in North America.",
+    "address": "10165 N McKinley Dr, Tampa, FL 33612",
+    "url": "https://buschgardens.com/tampa/",
+    "imageCredit": "buschGardens"
+  },
+  {
+    "title": "Tampa Riverwalk",
+    "category": "ON THE WATER",
+    "description": "A 2.6-mile waterfront path along the Hillsborough River linking parks, museums, restaurants, and downtown hotels.",
+    "highlight": "Rent a bike or hop on the Pirate Water Taxi between stops.",
+    "address": "Tampa Riverwalk, Tampa, FL 33602",
+    "url": "https://thetampariverwalk.com/",
+    "imageCredit": "riverwalk"
+  },
+  {
+    "title": "The Florida Aquarium",
+    "category": "WILD ENCOUNTERS",
+    "description": "Walk through a coral reef, meet sea turtles and penguins, and splash in the outdoor water play zone.",
+    "highlight": "Look for the glass-domed lobby on the Channelside waterfront.",
+    "address": "701 Channelside Dr, Tampa, FL 33602",
+    "url": "https://www.flaquarium.org/",
+    "imageCredit": "floridaAquarium"
+  },
+  {
+    "title": "Ybor City",
+    "category": "LOCAL FLAVOR",
+    "description": "Tampa’s historic cigar district, with brick streets, hand-rolled cigars, Cuban sandwiches, and lively nightlife.",
+    "highlight": "Dine at the Columbia Restaurant, open since 1905.",
+    "address": "E 7th Ave, Ybor City, Tampa, FL 33605",
+    "url": "https://ybor.org/",
+    "imageCredit": "yborCity"
+  },
+  {
+    "title": "ZooTampa at Lowry Park",
+    "category": "FAMILY FUN",
+    "description": "A lush zoo with Florida wildlife, African savanna animals, and a critical care center for injured manatees.",
+    "highlight": "Watch manatees up close at the David A. Straz Jr. Manatee Critical Care Center.",
+    "address": "1101 W Sligh Ave, Tampa, FL 33604",
+    "url": "https://zootampa.org/",
+    "imageCredit": "zooTampa"
+  },
+  {
+    "title": "Tampa Bay History Center",
+    "category": "CULTURE",
+    "description": "Twelve thousand years of Florida history, from native peoples and Spanish explorers to cigar makers and pirates.",
+    "highlight": "Don’t miss the Treasure Seekers pirate exhibit.",
+    "address": "801 Water St, Tampa, FL 33602",
+    "url": "https://tampabayhistorycenter.org/",
+    "imageCredit": "historyCenter"
+  },
+  {
+    "title": "Henry B. Plant Museum",
+    "category": "CULTURE",
+    "description": "Tour the lavish 1891 Tampa Bay Hotel, crowned by silver minarets on the University of Tampa campus.",
+    "highlight": "Visit in December for the Victorian Christmas Stroll.",
+    "address": "401 W Kennedy Blvd, Tampa, FL 33606",
+    "url": "https://www.plantmuseum.com/",
+    "imageCredit": "plantMuseum"
+  },
+  {
+    "title": "Bayshore Boulevard",
+    "category": "OUTDOORS",
+    "description": "One of the longest continuous sidewalks in the world, tracing Hillsborough Bay past historic South Tampa homes.",
+    "highlight": "Go at sunset for a walk, run, or bike ride with bay views.",
+    "address": "Bayshore Blvd, Tampa, FL 33606",
+    "url": "https://www.google.com/maps/search/?api=1&query=Bayshore%20Blvd%2C%20Tampa%2C%20FL%2033606",
+    "imageCredit": "bayshore"
+  },
+  {
+    "title": "Tampa Museum of Art",
+    "category": "ARTS",
+    "description": "Modern and contemporary art alongside Greek and Roman antiquities, set in Curtis Hixon Waterfront Park.",
+    "highlight": "After dark, the building’s facade glows with an LED light installation.",
+    "address": "120 W Gasparilla Plaza, Tampa, FL 33602",
+    "url": "https://tampamuseum.org/",
+    "imageCredit": "museumOfArt"
+  },
+  {
+    "title": "Armature Works",
+    "category": "FOOD & DRINK",
+    "description": "A restored 1910 streetcar warehouse turned food hall, with local restaurants, rooftop bars, and riverfront lawns.",
+    "highlight": "Grab a bite at Heights Public Market and picnic by the river.",
+    "address": "1910 N Ola Ave, Tampa, FL 33602",
+    "url": "https://armatureworks.com/"
+  }
+]

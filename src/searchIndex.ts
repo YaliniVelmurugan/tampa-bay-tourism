@@ -3,7 +3,7 @@
 // page, because they come from a feed rather than from here.
 
 import { attractions, familyAdventures } from './thingsToDoData'
-import { naturePlaces } from './NatureSection'
+import { naturePlaces } from './natureData'
 import { restaurants } from './restaurantData'
 import { themeParks } from './themeParkData'
 

@@ -36,10 +36,11 @@ without the events proxy. Recover from them deliberately, not wholesale; they ex
 - `src/EventsPage.tsx` — `/events`, live event feed with search, date filter, free-only, list/calendar views
 - `src/PlacesPage.tsx` — `/places` and `/places/:category`; renders the category grid and one section component
 - `src/NatureSection.tsx`, `src/RestaurantsSection.tsx`, `src/ThemeParksSection.tsx` — per-category listings
+  (presentation only; each reads its records from a loader)
 - `src/ThingsToDoPage.tsx` — `/things-to-do`, the top-10 list and "Family fun & adventures"
   (its attraction data and icons are inline, not in `src/resources/`)
-- `src/thingsToDoData.ts` — the Things to Do listings (`attractions`, `familyAdventures`), beside the page
-  so the search index can read them too
+- `src/thingsToDoData.ts` — loader for the Things to Do listings (`attractions`, `familyAdventures`); they sit
+  beside the page so the search index can read them too
 - `src/thingsToDoImageCredits.ts` — every Things to Do photo: Commons URL, alt text, creator, licence and
   licence URL, keyed by id; an attraction references one with `imageCredit`, and a card with no id (or whose
   photo fails to load) falls back to a gradient panel
@@ -47,8 +48,10 @@ without the events proxy. Recover from them deliberately, not wholesale; they ex
 - `src/tampaWeather.ts` — current Tampa conditions from Open-Meteo, with the WMO code table
 - `src/WeatherCard.tsx` — the "Right now in Tampa" card that reads it
 - `src/TripEssentials.tsx` — the four "Good to know" blocks and the resources each one opens
-- `src/resources/*.json` — the venue data (`restaurants.json`, `themeParks.json`)
-- `src/restaurantData.ts`, `src/themeParkData.ts` — typed loaders + runtime validation
+- `src/resources/*.json` — **all listing data**: `thingsToDo.json`, `familyAdventures.json`, `restaurants.json`,
+  `themeParks.json`, `nature.json`, `placeCategories.json`
+- `src/thingsToDoData.ts`, `src/restaurantData.ts`, `src/themeParkData.ts`, `src/natureData.ts`,
+  `src/placeCategoryData.ts` — typed loaders + runtime validation, one per JSON file
 - `src/restaurantImageCredits.ts` — photo credit records keyed by id
 - `src/siteImageCredits.ts` — photos belonging to the site rather than a listing (the home-page skyline)
 - `src/SitePage.tsx` — the shared chrome: `SkipLink`, the solid header, `SiteFooter` and the `SitePage` shell
@@ -90,7 +93,8 @@ in sync.
 
 ## Data pattern
 
-Venue listings are data, not JSX. Follow `restaurantData.ts`:
+Every listing on this site is data, not JSX — attractions, family adventures, restaurants, theme parks,
+nature places and the `/places` category grid. Follow `restaurantData.ts`:
 
 1. Records live in a JSON file under `src/resources/`.
 2. A sibling `*Data.ts` imports the JSON, declares the `type`, and validates **every** record at module
@@ -100,8 +104,12 @@ Venue listings are data, not JSX. Follow `restaurantData.ts`:
 4. A section component renders the list with search and the filters that help.
 
 Each record carries a description, official `url`, and full `address`. Keep image source, creator and
-licence with the data (`themeParks.json` fields, or `restaurantImageCredits.ts` for restaurants) and show
-the attribution in the UI.
+licence with the data (`themeParks.json` and `nature.json` carry the fields inline; `thingsToDo.json` and
+`restaurants.json` name an id in a credit module) and show the attribution in the UI.
+
+A component should never hold a listing array. If you are about to paste records into a `.tsx`, put them in
+`src/resources/` and add a loader instead — `/credits` and the search index both read the loaders, so data
+that lives in a component is invisible to them.
 
 ## Address links
 

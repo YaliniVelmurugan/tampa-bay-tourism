@@ -3,6 +3,7 @@ import NatureSection from "./NatureSection";
 import RestaurantsSection from "./RestaurantsSection";
 import ThemeParksSection from "./ThemeParksSection";
 import { SiteFooter, SkipLink } from "./SitePage";
+import { placeCategories } from "./placeCategoryData";
 
 type IconName = "arrow" | "chevron" | "menu" | "pin" | "search" | "wave" | "x";
 
@@ -60,55 +61,6 @@ function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: str
   );
 }
 
-const categories = [
-  {
-    name: "Restaurants",
-    image: "/images/restaurants/columbia-ybor-city.jpg",
-    imageAlt: "Historic Columbia Restaurant in Ybor City",
-    credit: "LittleT889 · CC BY 4.0",
-  },
-  {
-    name: "Theme parks",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Iron_Gwazi_%2811%29.jpg/960px-Iron_Gwazi_%2811%29.jpg",
-    imageAlt: "Iron Gwazi roller coaster at Busch Gardens Tampa Bay",
-    credit: "Adog · CC BY-SA 4.0",
-  },
-  {
-    name: "Nature",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Silver_Springs_State_Park_1.jpg/960px-Silver_Springs_State_Park_1.jpg",
-    imageAlt: "View in Silver Springs State Park",
-    credit: "P. Hughes · CC BY-SA 4.0",
-  },
-  {
-    name: "Shopping",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/7th_Avenue_in_Ybor_City%2C_Tampa%2C_Florida%2C_on_16_January_2025.jpg/960px-7th_Avenue_in_Ybor_City%2C_Tampa%2C_Florida%2C_on_16_January_2025.jpg",
-    imageAlt: "Storefronts along 7th Avenue in Ybor City",
-    credit: "MatthewHoobin · CC0",
-  },
-  {
-    name: "Entertainment",
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Tampa_Riverwalk%2C_Tampa%2C_Florida_April_2024_-_Shade.jpg/960px-Tampa_Riverwalk%2C_Tampa%2C_Florida_April_2024_-_Shade.jpg",
-    imageAlt: "Tampa Riverwalk along the downtown waterfront",
-    credit: "Ken Lund · CC BY-SA 2.0",
-  },
-  {
-    name: "Hospitality",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/c/cb/Don_CeSar_Hotel-_St._Petersburg_Beach%2C_Florida_%288410317737%29.jpg",
-    imageAlt: "Historic Don CeSar Hotel in St. Pete Beach",
-    credit: "Florida Memory · Public domain",
-  },
-  {
-    name: "Family fun",
-    image: "https://upload.wikimedia.org/wikipedia/commons/0/0a/Florida_aquarium_exterior.jpg",
-    imageAlt: "Florida Aquarium exterior in Tampa",
-    credit: "Zeng8r · CC BY-SA 3.0",
-  },
-];
 
 export default function PlacesPage({
   selectedCategory,
@@ -246,7 +198,7 @@ export default function PlacesPage({
                 </div>
 
                 <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {categories.map((category) => {
+                  {placeCategories.map((category) => {
                     const cardClassName =
                       "group overflow-hidden rounded-[1.35rem] border border-[#113b3d]/12 bg-white/65 text-left transition duration-300 hover:-translate-y-1 hover:border-[#e55e3d]/50 hover:shadow-[0_18px_40px_rgba(17,59,61,.09)]";
                     const cardContent = (

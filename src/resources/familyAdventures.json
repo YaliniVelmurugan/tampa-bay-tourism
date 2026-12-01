@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Adventure Island",
+    "category": "WATER PARK",
+    "description": "Tampa’s water park, with towering slides, a wave pool, a lazy river, and splash zones for little ones.",
+    "highlight": "Open seasonally. Check the calendar before you go.",
+    "address": "10001 N McKinley Dr, Tampa, FL 33612",
+    "url": "https://adventureisland.com/",
+    "imageCredit": "adventureIsland"
+  },
+  {
+    "title": "Glazer Children’s Museum",
+    "category": "LITTLE EXPLORERS",
+    "description": "Hands-on play spaces where kids can captain a ship, fight fires, and run their own tiny town.",
+    "highlight": "Pair it with a picnic in Curtis Hixon Waterfront Park next door.",
+    "address": "110 W Gasparilla Plaza, Tampa, FL 33602",
+    "url": "https://glazermuseum.org/",
+    "imageCredit": "glazerMuseum"
+  },
+  {
+    "title": "Clearwater Marine Aquarium",
+    "category": "WILD ENCOUNTERS",
+    "description": "A working marine rescue center caring for dolphins, sea turtles, otters, and other rescued sea life.",
+    "highlight": "Add a boat trip from the aquarium to spot wild dolphins in the bay.",
+    "address": "249 Windward Passage, Clearwater, FL 33767",
+    "url": "https://www.cmaquarium.org/",
+    "imageCredit": "clearwaterAquarium"
+  },
+  {
+    "title": "Dinosaur World",
+    "category": "FAMILY FUN",
+    "description": "Wander a shady trail lined with life-size dinosaur models, then dig for fossils and explore the museum.",
+    "highlight": "Kids love the fossil dig and the dino-themed playground.",
+    "address": "5145 Harvey Tew Rd, Plant City, FL 33565",
+    "url": "https://dinosaurworld.com/florida/",
+    "imageCredit": "dinosaurWorld"
+  },
+  {
+    "title": "Pirate Water Taxi",
+    "category": "ON THE WATER",
+    "description": "Hop aboard a pirate-themed boat that cruises the Hillsborough River between stops along the Riverwalk.",
+    "highlight": "Buy a day pass and use it to hop between museums, parks, and restaurants.",
+    "address": "Tampa Riverwalk, Tampa, FL 33602",
+    "url": "https://piratewatertaxi.com/",
+    "imageCredit": "pirateWaterTaxi"
+  },
+  {
+    "title": "Hillsborough River State Park",
+    "category": "ADVENTURE",
+    "description": "Paddle a canoe or kayak, hike shaded trails, and see rare Class II rapids, all a short drive from downtown.",
+    "highlight": "Rent a canoe at the park and look out for turtles and alligators.",
+    "address": "15402 US-301 N, Thonotosassa, FL 33592",
+    "url": "https://www.floridastateparks.org/parks-and-trails/hillsborough-river-state-park",
+    "imageCredit": "hillsboroughRiver"
+  },
+  {
+    "title": "Weedon Island Preserve",
+    "category": "ADVENTURE",
+    "description": "Kayak through mangrove tunnels on a marked paddling trail, or walk the boardwalks and observation tower.",
+    "highlight": "Go early for calm water and the best chance to see wading birds.",
+    "address": "1800 Weedon Dr NE, St. Petersburg, FL 33702",
+    "url": "https://weedonislandpreserve.org/",
+    "imageCredit": "weedonIsland"
+  },
+  {
+    "title": "Fort De Soto Park",
+    "category": "BEACHES",
+    "description": "White-sand beaches, a historic fort to explore, bike paths, fishing piers, and kayak trails.",
+    "highlight": "Bring the dog: the park has its own dog beach.",
+    "address": "3500 Pinellas Bayway S, Tierra Verde, FL 33715",
+    "url": "https://www.pinellascounty.org/park/05_ft_desoto.htm",
+    "imageCredit": "fortDeSoto"
+  },
+  {
+    "title": "TreeUmph! Adventure Course",
+    "category": "THRILLS",
+    "description": "Zip lines, rope bridges, and treetop obstacle courses for climbers of all ages and skill levels.",
+    "highlight": "Younger kids can try the lower junior courses.",
+    "address": "21805 FL-70, Bradenton, FL 34202",
+    "url": "https://treeumph.com/"
+  }
+]
