@@ -81,6 +81,12 @@ export const pageMeta = {
       'Every photograph and data source used on this Tampa Bay visitor guide, with its creator, licence and a link to the original.',
     path: '/credits',
   },
+  trip: {
+    title: 'My Trip',
+    description:
+      'The attractions, restaurants and places you have saved while browsing this Tampa Bay guide, kept in your own browser.',
+    path: '/trip',
+  },
   contact: {
     title: 'Contact',
     description:

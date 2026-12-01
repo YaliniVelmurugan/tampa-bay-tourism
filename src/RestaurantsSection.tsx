@@ -158,11 +158,11 @@ export default function RestaurantsSection() {
   return (
     <section id="restaurants">
       <div className="mx-auto max-w-[1144px]">
-        <h2 className="mt-1 max-w-2xl font-display text-5xl leading-[.95] tracking-[-.03em] sm:text-6xl">
+        <p className="eyebrow">TAMPA BAY DINING</p>
+        <h1 className="mt-1 max-w-2xl font-display text-5xl leading-[.95] tracking-[-.03em] sm:text-6xl">
           A table for
-          <span className="italic text-[#e55e3d]"> every appetite.</span>{" "}
-          <p className="eyebrow">TAMPA BAY DINING</p>
-        </h2>
+          <span className="italic text-[#e55e3d]"> every appetite.</span>
+        </h1>
         <div className="mt-5 grid gap-4 lg:grid-cols-[1.4fr_1fr_1fr]">
           <label className="block">
             <span className="mb-2 block text-[10px] font-bold tracking-[.15em] text-[#31595a]">

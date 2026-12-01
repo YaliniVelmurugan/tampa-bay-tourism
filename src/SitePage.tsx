@@ -115,6 +115,7 @@ const footerColumns = [
       ['Events & festivals', '/events'],
       ['Places to go', '/places'],
       ['Search the guide', '/search'],
+      ['My trip', '/trip'],
     ],
   },
   {

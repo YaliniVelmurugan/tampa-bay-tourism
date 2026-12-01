@@ -324,7 +324,7 @@ export default function PlacesPage({
           selectedCategory !== "Theme parks" && (
             <section className="px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
               <div className="mx-auto max-w-[3144px] rounded-2xl border border-[#113b3d]/12 bg-white p-8 text-center">
-                <h2 className="font-display text-3xl">{selectedCategory}</h2>
+                <h1 className="font-display text-3xl">{selectedCategory}</h1>
                 <p className="mt-3 text-sm leading-6 text-[#31595a]">
                   We’re adding Tampa Bay recommendations for this category. Check back soon.
                 </p>

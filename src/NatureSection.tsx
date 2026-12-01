@@ -157,11 +157,11 @@ export default function NatureSection({ selected }: { selected: boolean }) {
     >
       <div className="mx-auto max-w-[1144px]">
         <p className="eyebrow">NATURE & OUTDOORS</p>
-        <h2 className="mt-1 max-w-2xl font-display text-5xl leading-[.95] tracking-[-.03em] sm:text-6xl">
+        <h1 className="mt-1 max-w-2xl font-display text-5xl leading-[.95] tracking-[-.03em] sm:text-6xl">
           Find your
           <br />
           <span className="italic text-[#e55e3d]">outdoor escape.</span>
-        </h2>
+        </h1>
         <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {naturePlaces.map((place) => (
             <NatureCard key={place.name} place={place} />

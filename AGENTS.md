@@ -36,8 +36,10 @@ without the events proxy. Recover from them deliberately, not wholesale; they ex
 - `src/EventsPage.tsx` — `/events`, live event feed with search, date filter, free-only, list/calendar views
 - `src/PlacesPage.tsx` — `/places` and `/places/:category`; renders the category grid and one section component
 - `src/NatureSection.tsx`, `src/RestaurantsSection.tsx`, `src/ThemeParksSection.tsx` — per-category listings
-- `src/ThingsToDoPage.tsx` — `/things-to-do`, the top-10 list and "Family fun & adventures"; self-contained
+- `src/ThingsToDoPage.tsx` — `/things-to-do`, the top-10 list and "Family fun & adventures"
   (its attraction data and icons are inline, not in `src/resources/`)
+- `src/thingsToDoData.ts` — the Things to Do listings (`attractions`, `familyAdventures`), beside the page
+  so the search index can read them too
 - `src/thingsToDoImageCredits.ts` — every Things to Do photo: Commons URL, alt text, creator, licence and
   licence URL, keyed by id; an attraction references one with `imageCredit`, and a card with no id (or whose
   photo fails to load) falls back to a gradient panel
@@ -48,6 +50,16 @@ without the events proxy. Recover from them deliberately, not wholesale; they ex
 - `src/resources/*.json` — the venue data (`restaurants.json`, `themeParks.json`)
 - `src/restaurantData.ts`, `src/themeParkData.ts` — typed loaders + runtime validation
 - `src/restaurantImageCredits.ts` — photo credit records keyed by id
+- `src/siteImageCredits.ts` — photos belonging to the site rather than a listing (the home-page skyline)
+- `src/SitePage.tsx` — the shared chrome: `SkipLink`, the solid header, `SiteFooter` and the `SitePage` shell
+- `src/siteMeta.ts` — the per-page title, description, Open Graph tags and canonical link
+- `src/searchIndex.ts` — one searchable index over every listing and section, with the ranking
+- `src/SearchPage.tsx` — `/search?q=`, results grouped by kind, live events included
+- `src/myTrip.ts` — the `useMyTrip` hook: the saved list, in localStorage
+- `src/TripPage.tsx` — `/trip`, the saved list resolved against the search index
+- `src/CreditsPage.tsx` — `/credits`, every photo and data source, built from the credit modules
+- `src/InfoPage.tsx` — `/contact`, `/accessibility` and `/privacy`
+- `src/NotFoundPage.tsx` — the 404 page every unknown address lands on
 - `src/index.css` — Tailwind entry, `@theme` tokens, global `@layer base` / `@layer components`
 - `public/images/...` — photos served from the site root
 - `vite.config.ts` — React, Tailwind, the events proxy, and several Figma Make plugins
@@ -59,14 +71,22 @@ without the events proxy. Recover from them deliberately, not wholesale; they ex
 ## Routing
 
 There is no router library. `App.tsx` reads `window.location.pathname`, strips trailing slashes and
-switches on it: `/events`, `/things-to-do`, `/places`, `/places/<category-slug>`, everything else → home.
-Category slugs are mapped to display names (`theme-parks` → `Theme parks`) inside `App.tsx`.
+switches on it: `/`, `/events`, `/things-to-do`, `/places`, `/places/<category-slug>`, `/search`, `/trip`,
+`/credits`, `/contact`, `/accessibility` and `/privacy`. **Anything else renders `NotFoundPage`** — never the
+home page, so a mistyped link says so. Category slugs are mapped to display names (`theme-parks` →
+`Theme parks`) inside `App.tsx`.
+
+`route()` returns the page *and* its `PageMeta`, and `App` applies that metadata (see below). A new page
+needs an entry in `pageMeta` as well as a branch in `route()`.
 
 Navigation is plain `<a href>` — full page loads, not client-side transitions. Cross-page links to home
 sections use `/#discover`, `/#events`, etc.
 
-To add a page: create the component, add a branch in `App.tsx`, and link it from the headers/footers of
-the other pages (each page has its own copy of the nav — keep them in sync).
+To add a page: create the component, add a branch in `App.tsx` with its `pageMeta` entry, and link it from
+the navigation. A page without a photographic hero should wrap itself in `SitePage` (header, skip link,
+`<main id="main">` and `SiteFooter`) rather than repeating the chrome; the four pages with heroes keep
+their own headers, because theirs sit over the photo, and each has its own copy of the nav — keep those
+in sync.
 
 ## Data pattern
 
@@ -125,6 +145,46 @@ an official source** — the City of Tampa, the operator of the service, the Nat
 page on this site — and must be checked before it is added. External links open in a new tab with
 `rel="noreferrer"`; internal ones are ordinary links.
 
+## Page metadata
+
+The shell is one static `index.html`, so every route would otherwise share the title and description that
+`.figma/make/site.json` sets. `src/siteMeta.ts` fixes that: `pageMeta` holds one `PageMeta` per route, and
+`applyPageMeta` rewrites `document.title`, the description, `og:title`/`og:description`/`og:url` and the
+canonical link once per page load. `searchMeta()` and `placesCategoryMeta()` build the two dynamic ones.
+
+Give every new page a title that says what the page is, not what the site is — the title is what a search
+result and a shared link show.
+
+## Search
+
+`src/searchIndex.ts` builds one index from `thingsToDoData`, `restaurants`, `themeParks`, `naturePlaces` and
+a hand-written list of the site's own sections. `searchSite(query)` requires **every** word of the query to
+match something, and ranks a title match above a category match above a description match.
+
+The hero form on the home page and the form on `/search` are plain `GET` forms pointing at `/search`, so a
+search has a URL that can be shared, bookmarked and reloaded. `SearchPage` also fetches the live events
+feed and filters it, so an event matches a search as well as a listing does.
+
+A new listing source belongs in `searchIndex.ts` — otherwise it exists on its page but cannot be found.
+
+## My trip
+
+`useMyTrip()` in `src/myTrip.ts` keeps the saved list in `localStorage` under `tampa-bay:my-trip`. Navigation
+is a full page load, so React state alone would lose it on the next click. Entries are listing **titles**,
+which `/trip` matches back against the search index to render a full card. The list never leaves the
+device, and `/privacy` says so — keep those two true of each other.
+
+## Credits and the information pages
+
+`/credits` is assembled from the credit modules themselves (`thingsToDoImageCredits`,
+`restaurantImageCredits`, `themeParks`, `naturePlaces`, `siteImageCredits`), so a photo cannot appear on a
+page and be missing from the list. Add a photo to its credit module and it appears there automatically.
+
+`/contact`, `/accessibility` and `/privacy` live in `src/InfoPage.tsx`. Everything they say has to stay true
+of the site as it actually is: the accessibility statement lists what the site does and what is not
+finished, and the privacy page lists every third-party request a page makes. Change one of those things
+and change the wording here in the same commit.
+
 ## Styling
 
 Tailwind CSS v4 through `@tailwindcss/vite` — no `tailwind.config` and no PostCSS config. `src/index.css`
@@ -148,7 +208,8 @@ mobile nav is a toggled panel, desktop nav appears at `lg:`.
   file you are editing rather than reformatting it.
 - `.gitattributes` routes images, video and other binaries through **Git LFS**.
 - `Tampa_Bay_Tourism_Slideshow.avi` (16 MB) sits untracked at the repo root; don't commit it casually.
-- `.figma/make/site.json` sets `robots.index: false` — the site is not meant to be indexed yet.
+- `.figma/make/site.json` holds the shell's title, description and `robots.index` (now `true`). It is the
+  only place the default `<title>` can be set; everything per-page goes through `src/siteMeta.ts`.
 - Figma Make plugins in `vite.config.ts` (error-overlay replay, refresh-boundary fallback, stories kit,
   site configuration) are platform infrastructure; leave them in place.
 - Remote is `github.com/YaliniVelmurugan/tampa-bay-tourism`, branch `main`.

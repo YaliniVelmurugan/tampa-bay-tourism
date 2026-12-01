@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { DAYS_AHEAD, addDays, fetchEvents, toDayKey, type EventItem } from './tampaEvents'
 import { SiteFooter, SkipLink } from './SitePage'
+import { useMyTrip } from './myTrip'
+import { siteImageCredits } from './siteImageCredits'
 import { creditLabel, thingsToDoImageCredits, type ThingsToDoImageCreditId } from './thingsToDoImageCredits'
 import TripEssentials from './TripEssentials'
 import WeatherCard from './WeatherCard'
@@ -77,7 +79,7 @@ const displayDate = (event: EventItem, todayKey: string) => {
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [saved, setSaved] = useState<string[]>([])
+  const { saved, toggle: toggleSaved } = useMyTrip()
   const [query, setQuery] = useState('')
   const [signedUp, setSignedUp] = useState(false)
   const [events, setEvents] = useState<EventItem[]>([])
@@ -105,10 +107,6 @@ export default function App() {
       })
     return () => controller.abort()
   }, [])
-
-  const toggleSaved = (title: string) => {
-    setSaved((current) => current.includes(title) ? current.filter((item) => item !== title) : [...current, title])
-  }
 
   const explore = () => {
     document.querySelector('#discover')?.scrollIntoView({ behavior: 'smooth' })
@@ -138,10 +136,10 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <button className="hidden h-10 items-center gap-2 rounded-full border border-white/40 px-4 text-[11px] font-bold tracking-wider transition hover:bg-white hover:text-[#113b3d] sm:flex">
+            <a href="/trip" className="hidden h-10 items-center gap-2 rounded-full border border-white/40 px-4 text-[11px] font-bold tracking-wider transition hover:bg-white hover:text-[#113b3d] sm:flex">
               <Icon name="heart" className="h-4 w-4" />
               MY TRIP {saved.length > 0 && `(${saved.length})`}
-            </button>
+            </a>
             <button
               onClick={() => setMenuOpen(!menuOpen)}
               className="grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-black/10 lg:hidden"
@@ -288,19 +286,19 @@ export default function App() {
           <div className="mx-auto grid max-w-[1344px] gap-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-12">
             <div className="relative overflow-hidden rounded-[1.5rem]">
               <img
-                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Tampa_night.jpg/1280px-Tampa_night.jpg"
-                alt="The downtown Tampa skyline at dusk, with the lit bridge reflected in the Hillsborough River"
+                src={siteImageCredits.tampaSkyline.src}
+                alt={siteImageCredits.tampaSkyline.alt}
                 loading="lazy"
                 className="aspect-[4/3] w-full object-cover object-[50%_45%] lg:aspect-auto lg:h-full lg:min-h-[480px]"
               />
               <WeatherCard className="absolute bottom-5 left-5" />
               <a
-                href="https://commons.wikimedia.org/wiki/File:Tampa_night.jpg"
+                href={siteImageCredits.tampaSkyline.sourceUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="absolute bottom-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-[8px] text-white/85 backdrop-blur transition hover:text-white"
+                className="absolute bottom-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-[9px] text-white/85 backdrop-blur transition hover:text-white"
               >
-                Photo: Dennis Ludlow (Sharkshock) · CC BY-SA 4.0
+                Photo: {creditLabel(siteImageCredits.tampaSkyline)}
               </a>
             </div>
             <div className="lg:self-center lg:pl-12">

@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { attractions, familyAdventures, type Attraction } from './thingsToDoData'
 import { creditLabel, thingsToDoImageCredits } from './thingsToDoImageCredits'
+import { useMyTrip } from './myTrip'
 import { SiteFooter, SkipLink } from './SitePage'
 
-type IconName = 'arrow' | 'chevron' | 'compass' | 'menu' | 'pin' | 'wave' | 'x'
+type IconName = 'arrow' | 'chevron' | 'compass' | 'heart' | 'menu' | 'pin' | 'wave' | 'x'
 
 function Icon({ name, className = 'h-5 w-5' }: { name: IconName; className?: string }) {
   const paths: Record<IconName, React.ReactNode> = {
@@ -12,6 +13,7 @@ function Icon({ name, className = 'h-5 w-5' }: { name: IconName; className?: str
     compass: <><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" /></>,
     menu: <><path d="M4 7h16M4 12h16M4 17h16" /></>,
     pin: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
+    heart: <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" />,
     wave: <><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0" /></>,
     x: <><path d="m6 6 12 12M18 6 6 18" /></>,
   }
@@ -50,13 +52,32 @@ function AttractionImage({ attraction }: { attraction: Attraction }) {
   )
 }
 
-function AttractionCard({ attraction, index }: { attraction: Attraction; index: number }) {
+function AttractionCard({
+  attraction,
+  index,
+  isSaved,
+  onToggleSaved,
+}: {
+  attraction: Attraction
+  index: number
+  isSaved: boolean
+  onToggleSaved: (title: string) => void
+}) {
   const credit = attraction.imageCredit ? thingsToDoImageCredits[attraction.imageCredit] : undefined
   return (
     <article className={`group grid overflow-hidden rounded-[1.35rem] border border-[#113b3d]/10 bg-white transition hover:shadow-[0_16px_40px_rgba(17,59,61,.1)] md:grid-cols-2 ${index % 2 === 1 ? 'md:[&>*:first-child]:order-2' : ''}`}>
       <div className="relative min-h-[260px] overflow-hidden bg-[#e8e2d5] md:min-h-[340px]">
         <AttractionImage attraction={attraction} />
         <span className="absolute left-5 top-5 grid h-14 w-14 place-items-center rounded-full bg-[#ffcf63] font-display text-2xl text-[#113b3d] shadow-lg">{index + 1}</span>
+        <button
+          type="button"
+          onClick={() => onToggleSaved(attraction.title)}
+          aria-pressed={isSaved}
+          aria-label={`${isSaved ? 'Remove' : 'Add'} ${attraction.title} ${isSaved ? 'from' : 'to'} my trip`}
+          className={`absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full backdrop-blur transition ${isSaved ? 'bg-[#e55e3d] text-white' : 'bg-white/90 text-[#113b3d] hover:bg-white'}`}
+        >
+          <Icon name="heart" className={`h-5 w-5 ${isSaved ? 'fill-current' : ''}`} />
+        </button>
         {credit && (
           <a href={credit.sourceUrl} target="_blank" rel="noreferrer" className="absolute bottom-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-[8px] text-white/85 backdrop-blur hover:text-white">
             Photo: {creditLabel(credit)}
@@ -83,6 +104,7 @@ function AttractionCard({ attraction, index }: { attraction: Attraction; index: 
 
 export default function ThingsToDoPage() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { saved, toggle: toggleSaved } = useMyTrip()
 
   return (
     <div className="min-h-screen bg-[#f7f3ea] text-[#113b3d]">
@@ -105,9 +127,15 @@ export default function ThingsToDoPage() {
             <a className="nav-link" href="/#plan">PLAN YOUR TRIP</a>
             <a className="nav-link" href="/#about">OUR TAMPA</a>
           </nav>
-          <button onClick={() => setMenuOpen(!menuOpen)} className="grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-black/10 lg:hidden" aria-label="Toggle menu" aria-expanded={menuOpen} aria-controls="mobile-navigation">
-            <Icon name={menuOpen ? 'x' : 'menu'} />
-          </button>
+          <div className="flex items-center gap-2">
+            <a href="/trip" className="hidden h-10 items-center gap-2 rounded-full border border-white/40 px-4 text-[11px] font-bold tracking-wider text-white transition hover:bg-white hover:text-[#113b3d] sm:flex">
+              <Icon name="heart" className="h-4 w-4" />
+              MY TRIP {saved.length > 0 && `(${saved.length})`}
+            </a>
+            <button onClick={() => setMenuOpen(!menuOpen)} className="grid h-11 w-11 place-items-center rounded-full border border-white/40 bg-black/10 lg:hidden" aria-label="Toggle menu" aria-expanded={menuOpen} aria-controls="mobile-navigation">
+              <Icon name={menuOpen ? 'x' : 'menu'} />
+            </button>
+          </div>
         </div>
         {menuOpen && (
           <nav id="mobile-navigation" className="mx-5 rounded-2xl bg-[#f7f3ea] p-6 text-[#113b3d] shadow-2xl lg:hidden">
@@ -151,7 +179,9 @@ export default function ThingsToDoPage() {
 
             <ol className="mt-12 space-y-8">
               {attractions.map((attraction, index) => (
-                <li key={attraction.title}><AttractionCard attraction={attraction} index={index} /></li>
+                <li key={attraction.title}>
+                  <AttractionCard attraction={attraction} index={index} isSaved={saved.includes(attraction.title)} onToggleSaved={toggleSaved} />
+                </li>
               ))}
             </ol>
           </div>
@@ -165,7 +195,9 @@ export default function ThingsToDoPage() {
 
             <ol className="mt-12 space-y-8 text-[#113b3d]">
               {familyAdventures.map((attraction, index) => (
-                <li key={attraction.title}><AttractionCard attraction={attraction} index={index} /></li>
+                <li key={attraction.title}>
+                  <AttractionCard attraction={attraction} index={index} isSaved={saved.includes(attraction.title)} onToggleSaved={toggleSaved} />
+                </li>
               ))}
             </ol>
           </div>

@@ -1,10 +1,13 @@
 import { useEffect } from 'react'
+import CreditsPage from './CreditsPage'
 import EventsPage from './EventsPage'
 import HomePage from './HomePage'
 import InfoPage from './InfoPage'
+import NotFoundPage from './NotFoundPage'
 import PlacesPage from './PlacesPage'
 import SearchPage from './SearchPage'
 import ThingsToDoPage from './ThingsToDoPage'
+import TripPage from './TripPage'
 import { applyPageMeta, pageMeta, placesCategoryMeta, searchMeta, type PageMeta } from './siteMeta'
 
 /** Slug → display name for `/places/<slug>`. */
@@ -20,9 +23,12 @@ const placeCategories: Record<string, string> = {
 
 /** One route: what to render and the document metadata that belongs with it. */
 function route(path: string): { meta: PageMeta; page: React.ReactNode } {
+  if (path === '' || path === '/') return { meta: pageMeta.home, page: <HomePage /> }
   if (path === '/events') return { meta: pageMeta.events, page: <EventsPage /> }
   if (path === '/things-to-do') return { meta: pageMeta.thingsToDo, page: <ThingsToDoPage /> }
 
+  if (path === '/trip') return { meta: pageMeta.trip, page: <TripPage /> }
+  if (path === '/credits') return { meta: pageMeta.credits, page: <CreditsPage /> }
   if (path === '/contact') return { meta: pageMeta.contact, page: <InfoPage topic="contact" /> }
   if (path === '/accessibility') return { meta: pageMeta.accessibility, page: <InfoPage topic="accessibility" /> }
   if (path === '/privacy') return { meta: pageMeta.privacy, page: <InfoPage topic="privacy" /> }
@@ -41,7 +47,8 @@ function route(path: string): { meta: PageMeta; page: React.ReactNode } {
     }
   }
 
-  return { meta: pageMeta.home, page: <HomePage /> }
+  // Anything else is an address this site does not have: say so rather than quietly showing home.
+  return { meta: pageMeta.notFound, page: <NotFoundPage path={window.location.pathname} /> }
 }
 
 export default function App() {
