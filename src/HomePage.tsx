@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { DAYS_AHEAD, addDays, fetchEvents, toDayKey, type EventItem } from './tampaEvents'
+import TripEssentials from './TripEssentials'
+import WeatherCard from './WeatherCard'
 
 type IconName =
   | 'arrow'
@@ -159,7 +161,7 @@ export default function App() {
       </header>
 
       <main>
-        <section className="hero relative flex min-h-[760px] items-end overflow-hidden px-5 pb-16 pt-32 text-white sm:px-8 lg:min-h-[820px] lg:px-12 lg:pb-20">
+        <section className="hero relative flex min-h-[420px] items-end overflow-hidden px-5 pb-8 pt-[6.5rem] text-white sm:px-8 lg:min-h-[460px] lg:px-12 lg:pb-10">
           <div className="absolute inset-0">
             <img src="/images/tampa-waterfront.png" alt="Downtown Tampa waterfront glowing at sunset" className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,42,44,.78)_0%,rgba(7,37,39,.32)_50%,rgba(4,27,30,.12)_100%)]" />
@@ -167,35 +169,53 @@ export default function App() {
           </div>
 
           <div className="relative z-10 mx-auto w-full max-w-[1344px]">
-            <div className="mb-7 flex items-center gap-3 text-[11px] font-bold tracking-[.24em] text-[#ffd876]">
+            <div className="mb-5 flex items-center gap-3 text-[11px] font-bold tracking-[.24em] text-[#ffd876]">
               <span className="h-px w-10 bg-[#ffd876]" />
               FLORIDA&apos;S MOST
             </div>
-            <h1 className="max-w-3xl font-display text-[clamp(4rem,8.8vw,8.5rem)] leading-[.8] tracking-[-.045em]">
+            <h1 className="max-w-3xl font-display text-[clamp(2.6rem,5vw,4.25rem)] leading-[.85] tracking-[-.04em]">
               Beautiful<br /><span className="italic text-[#ffcf63]">Tampa.</span>
             </h1>
-            <p className="mt-7 max-w-lg text-base leading-7 text-white/85 sm:text-lg">
+            <p className="mt-4 max-w-lg text-sm leading-6 text-white/85 sm:text-base">
               Where waterfront days meet historic nights. Come discover a city with sunshine in its soul.
             </p>
 
-            <div className="mt-10 flex max-w-[780px] flex-col overflow-hidden rounded-2xl bg-white p-2 text-[#113b3d] shadow-[0_20px_60px_rgba(0,0,0,.25)] sm:flex-row">
+            {/* A real GET form: it lands on /search?q=…, so a search can be shared and reloaded. */}
+            <form
+              action="/search"
+              method="get"
+              role="search"
+              onSubmit={(event) => {
+                // Nothing typed: send them down to the attractions rather than to an empty result page.
+                if (!query.trim()) {
+                  event.preventDefault()
+                  explore()
+                }
+              }}
+              className="mt-6 flex max-w-[780px] flex-col overflow-hidden rounded-2xl bg-white p-2 text-[#113b3d] shadow-[0_20px_60px_rgba(0,0,0,.25)] sm:flex-row"
+            >
               <div className="flex flex-1 items-center gap-3 px-4 py-3">
+                <label htmlFor="hero-search" className="sr-only">
+                  Search attractions, places and events in Tampa
+                </label>
                 <Icon name="search" className="h-5 w-5 text-[#e45f3c]" />
                 <input
+                  id="hero-search"
+                  name="q"
+                  type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  onKeyDown={(event) => event.key === 'Enter' && explore()}
                   placeholder="What are you looking for?"
                   className="w-full bg-transparent text-sm outline-none placeholder:text-[#113b3d]/45"
                 />
               </div>
               <div className="mx-2 hidden w-px bg-[#113b3d]/10 sm:block" />
-              <button onClick={explore} className="flex items-center justify-center gap-2 rounded-xl bg-[#e55e3d] px-7 py-4 text-xs font-bold tracking-[.15em] text-white transition hover:bg-[#c84b2d]">
-                EXPLORE {query && 'TAMPA'} <Icon name="arrow" className="h-4 w-4" />
+              <button type="submit" className="flex items-center justify-center gap-2 rounded-xl bg-[#e55e3d] px-7 py-4 text-xs font-bold tracking-[.15em] text-white transition hover:bg-[#c84b2d]">
+                {query.trim() ? 'SEARCH' : 'EXPLORE'} <Icon name="arrow" className="h-4 w-4" />
               </button>
-            </div>
+            </form>
 
-            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[11px] font-bold tracking-[.14em] text-white/75">
+            <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[11px] font-bold tracking-[.14em] text-white/75">
               <span className="text-white/45">POPULAR:</span>
               <a href="https://thetampariverwalk.com/" target="_blank" rel="noreferrer" className="border-b border-white/30 pb-1 hover:text-white">RIVERWALK</a>
               <a href="https://ybor.org/" target="_blank" rel="noreferrer" className="border-b border-white/30 pb-1 hover:text-white">YBOR CITY</a>
@@ -209,7 +229,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="discover" className="px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+        <section id="discover">
           <div className="mx-auto max-w-[1344px]">
             <div className="grid gap-10 lg:grid-cols-[.85fr_1.15fr] lg:items-end">
               <div>
@@ -261,36 +281,34 @@ export default function App() {
         </section>
 
         <section id="plan" className="bg-[#0d3d3e] px-5 py-20 text-white sm:px-8 lg:px-12">
-          <div className="mx-auto grid max-w-[1344px] gap-12 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
+          <div className="mx-auto grid max-w-[1344px] gap-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-12">
             <div className="relative overflow-hidden rounded-[1.5rem]">
-              <img src="/images/tampa-waterfront.png" alt="Boat cruising along Tampa's downtown waterfront" className="aspect-[4/3] w-full object-cover object-right" />
-              <div className="absolute bottom-5 left-5 rounded-xl bg-[#ffcf63] px-5 py-3 text-[#113b3d] shadow-lg">
-                <p className="text-[9px] font-bold tracking-[.18em]">RIGHT NOW IN TAMPA</p>
-                <p className="mt-1 flex items-center gap-2 font-display text-2xl"><Icon name="sun" className="h-5 w-5" /> 84° & Sunny</p>
-              </div>
+              <img
+                src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Tampa_night.jpg/1280px-Tampa_night.jpg"
+                alt="The downtown Tampa skyline at dusk, with the lit bridge reflected in the Hillsborough River"
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover object-[50%_45%] lg:aspect-auto lg:h-full lg:min-h-[480px]"
+              />
+              <WeatherCard className="absolute bottom-5 left-5" />
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Tampa_night.jpg"
+                target="_blank"
+                rel="noreferrer"
+                className="absolute bottom-3 right-3 rounded-full bg-black/45 px-2.5 py-1 text-[8px] text-white/85 backdrop-blur transition hover:text-white"
+              >
+                Photo: Dennis Ludlow (Sharkshock) · CC BY-SA 4.0
+              </a>
             </div>
-            <div className="lg:pl-12">
+            <div className="lg:self-center lg:pl-12">
               <p className="eyebrow text-[#ffcf63] before:bg-[#ffcf63]">GOOD TO KNOW</p>
               <h2 className="mt-5 font-display text-5xl leading-none sm:text-6xl">Your trip,<br /><span className="italic text-[#ffcf63]">made easy.</span></h2>
               <p className="mt-6 max-w-lg leading-7 text-white/68">From the best time to visit to where to park, we&apos;ve gathered everything you need for an effortless escape.</p>
-              <div className="mt-9 grid gap-3 sm:grid-cols-2">
-                {[
-                  ['compass', 'Visitor guide'],
-                  ['sun', 'Weather & seasons'],
-                  ['pin', 'Getting around'],
-                  ['calendar', 'Plan your stay'],
-                ].map(([icon, label]) => (
-                  <a key={label} href="#" className="flex items-center justify-between rounded-xl border border-white/15 bg-white/[.04] p-4 transition hover:border-[#ffcf63]/70 hover:bg-white/[.08]">
-                    <span className="flex items-center gap-3 text-sm font-semibold"><Icon name={icon as IconName} className="h-5 w-5 text-[#ffcf63]" />{label}</span>
-                    <Icon name="chevron" className="h-4 w-4 text-white/45" />
-                  </a>
-                ))}
-              </div>
+              <TripEssentials />
             </div>
           </div>
         </section>
 
-        <section id="events" className="px-5 py-24 sm:px-8 lg:px-12 lg:py-28">
+        <section id="events" className="px-5 pb-24 pt-12 sm:px-8 lg:px-12 lg:pb-28 lg:pt-14">
           <div className="mx-auto max-w-[1344px]">
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <div>
@@ -303,31 +321,34 @@ export default function App() {
             </div>
 
             {eventsStatus === 'ready' && events.length > 0 ? (
-              <div className="mt-12 divide-y divide-[#113b3d]/15 border-y border-[#113b3d]/15">
+              <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                 {events.map((event) => {
                   const { day, month } = displayDate(event, todayKey)
                   return (
-                    <article key={event.id} className="group grid grid-cols-[96px_1fr] gap-x-5 gap-y-4 py-6 transition sm:grid-cols-[80px_140px_1fr_auto] sm:items-center">
-                      <div className="col-span-2 flex items-baseline gap-2 sm:col-span-1 sm:block">
-                        <span className="font-display text-4xl text-[#e55e3d]">{day}</span>
-                        <span className="ml-2 text-[10px] font-bold tracking-[.2em]">{month}</span>
-                      </div>
-                      <a href={event.url} target="_blank" rel="noreferrer" className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-[#e8e2d5]" aria-label={`Details for ${event.title}`}>
+                    <article key={event.id} className="group flex flex-col overflow-hidden rounded-[1.25rem] border border-[#113b3d]/12 bg-white transition hover:-translate-y-1 hover:border-[#e55e3d]/45 hover:shadow-[0_18px_40px_rgba(17,59,61,.09)]">
+                      <a href={event.url} target="_blank" rel="noreferrer" className="relative block aspect-[1.85/1] overflow-hidden bg-[#e8e2d5]" aria-label={`Details for ${event.title}`}>
                         {event.image ? (
                           <img src={event.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                         ) : (
                           <span className="absolute inset-0 grid place-items-center text-[#113b3d]/30"><Icon name="calendar" className="h-8 w-8" /></span>
                         )}
+                        <span className="absolute left-3 top-3 flex h-11 w-11 flex-col items-center justify-center rounded-lg bg-[#f7f3ea]/95 shadow-[0_6px_18px_rgba(17,59,61,.18)]">
+                          <span className="font-display text-lg leading-none text-[#e55e3d]">{day}</span>
+                          <span className="mt-0.5 text-[8px] font-bold tracking-[.16em]">{month}</span>
+                        </span>
                       </a>
-                      <div className="min-w-0">
-                        <h3 className="font-display text-xl leading-tight transition group-hover:text-[#e55e3d] sm:text-2xl">
+                      <div className="flex flex-1 flex-col p-4">
+                        <h3 className="font-display text-base leading-snug transition group-hover:text-[#e55e3d]">
                           <a href={event.url} target="_blank" rel="noreferrer">{event.title}</a>
                         </h3>
-                        <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#31595a]"><span>{event.venue}</span><span>{event.time}</span>{event.price && <span>{event.price}</span>}</p>
+                        <p className="mt-2 flex flex-col gap-0.5 text-[11px] leading-[1.45] text-[#31595a]">
+                          <span>{event.venue}</span>
+                          <span>{event.time}{event.price ? ` · ${event.price}` : ''}</span>
+                        </p>
+                        <a href={event.url} target="_blank" rel="noreferrer" className="mt-auto flex items-center gap-2 pt-3 text-[9px] font-bold tracking-[.14em] text-[#e55e3d]" aria-label={`More about ${event.title}`}>
+                          DETAILS <Icon name="arrow" className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
+                        </a>
                       </div>
-                      <a href={event.url} target="_blank" rel="noreferrer" className="hidden h-11 w-11 place-items-center rounded-full border border-[#113b3d]/25 transition group-hover:border-[#e55e3d] group-hover:bg-[#e55e3d] group-hover:text-white sm:grid" aria-label={`More about ${event.title}`}>
-                        <Icon name="arrow" className="h-4 w-4" />
-                      </a>
                     </article>
                   )
                 })}

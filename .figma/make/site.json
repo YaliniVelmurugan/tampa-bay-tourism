@@ -1,10 +1,11 @@
 {
   "description": "Discover Tampa, Florida’s top attractions, local experiences, dining, and travel tips to plan a memorable visit.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
-  }
+  },
+  "title": "Visit Tampa Bay — Official Visitor Guide to Tampa, Florida"
 }

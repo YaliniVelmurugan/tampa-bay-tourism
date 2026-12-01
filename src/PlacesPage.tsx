@@ -203,28 +203,28 @@ export default function PlacesPage({
       <main>
         {selectedCategory === null && (
           <>
-            <section className="relative flex min-h-[560px] items-end overflow-hidden px-5 pb-16 pt-32 text-white sm:px-8 lg:min-h-[620px] lg:px-12 lg:pb-20">
+            <section className="hero relative flex min-h-[420px] items-end overflow-hidden px-5 pb-8 pt-[6.5rem] text-white sm:px-8 lg:min-h-[460px] lg:px-12 lg:pb-10">
               <div className="absolute inset-0">
                 <img src="/images/tampa-waterfront.png" alt="" className="h-full w-full object-cover" />
                 <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,42,44,.78)_0%,rgba(7,37,39,.32)_55%,rgba(4,27,30,.12)_100%)]" />
                 <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(5,32,34,.68)_0%,transparent_60%,rgba(3,24,26,.35)_100%)]" />
               </div>
               <div className="relative z-10 mx-auto w-full max-w-[1344px]">
-                <p className="mb-6 flex items-center gap-3 text-[11px] font-bold tracking-[.24em] text-[#ffd876]">
+                <p className="mb-5 flex items-center gap-3 text-[11px] font-bold tracking-[.24em] text-[#ffd876]">
                   <span className="h-px w-10 bg-[#ffd876]" />
                   DISCOVER TAMPA BAY
                 </p>
-                <h1 className="max-w-3xl font-display text-[clamp(3.8rem,8vw,7.5rem)] leading-[.88] tracking-[-.045em]">
+                <h1 className="max-w-3xl font-display text-[clamp(2.6rem,5vw,4.25rem)] leading-[.85] tracking-[-.04em]">
                   Places to
                   <br />
                   <span className="italic text-[#ffcf63]">go.</span>
                 </h1>
-                <p className="mt-7 max-w-lg text-base leading-7 text-white/85 sm:text-lg">
+                <p className="mt-4 max-w-lg text-sm leading-6 text-white/85 sm:text-base">
                   Find a little inspiration for your next Tampa Bay adventure.
                 </p>
                 <a
                   href="#categories"
-                  className="mt-8 inline-flex items-center gap-3 rounded-xl bg-[#e55e3d] px-6 py-4 text-xs font-bold tracking-[.15em] text-white transition hover:bg-[#c84b2d]"
+                  className="mt-6 inline-flex items-center gap-3 rounded-xl bg-[#e55e3d] px-6 py-4 text-xs font-bold tracking-[.15em] text-white transition hover:bg-[#c84b2d]"
                 >
                   BROWSE CATEGORIES <Icon name="chevron" className="h-4 w-4" />
                 </a>

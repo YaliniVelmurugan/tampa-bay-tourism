@@ -134,17 +134,17 @@ export default function EventsPage() {
       </header>
 
       <main>
-        <section className="hero relative flex min-h-[620px] items-end overflow-hidden px-5 pb-12 pt-32 text-white sm:px-8 lg:px-12 lg:pb-16">
+        <section className="hero relative flex min-h-[420px] items-end overflow-hidden px-5 pb-8 pt-[6.5rem] text-white sm:px-8 lg:min-h-[460px] lg:px-12 lg:pb-10">
           <div className="absolute inset-0">
             <img src="/images/tampa-waterfront.png" alt="" className="h-full w-full object-cover object-center" />
             <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,42,44,.78)_0%,rgba(7,37,39,.32)_50%,rgba(4,27,30,.12)_100%)]" />
             <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(5,32,34,.62)_0%,transparent_48%,rgba(3,24,26,.35)_100%)]" />
           </div>
-          <div className="relative z-10 mx-auto flex w-full max-w-[1344px] flex-col justify-between gap-10 md:flex-row md:items-end">
+          <div className="relative z-10 mx-auto flex w-full max-w-[1344px] flex-col justify-between gap-7 md:flex-row md:items-end">
             <div className="max-w-2xl">
               <p className="flex items-center gap-3 text-[10px] font-bold tracking-[.24em] text-[#ffcf63]"><span className="h-px w-8 bg-[#ffcf63]" />WHAT&apos;S ON IN TAMPA BAY</p>
-              <h1 className="mt-5 font-display text-[clamp(3.2rem,7vw,6.1rem)] leading-[.9] tracking-[-.045em]">Make room for<br /><span className="italic text-[#ffcf63]">a good time.</span></h1>
-              <p className="mt-6 max-w-lg text-sm leading-6 text-white/75 sm:text-base">From game nights to neighborhood markets, find your next Tampa Bay moment.</p>
+              <h1 className="mt-4 font-display text-[clamp(2.6rem,5vw,4.25rem)] leading-[.85] tracking-[-.04em]">Make room for<br /><span className="italic text-[#ffcf63]">a good time.</span></h1>
+              <p className="mt-4 max-w-lg text-sm leading-6 text-white/75 sm:text-base">From game nights to neighborhood markets, find your next Tampa Bay moment.</p>
             </div>
             <div className="flex items-center gap-4 border-t border-white/25 pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-0">
               <span className="grid h-12 w-12 place-items-center rounded-full border border-[#ffcf63]/60 text-[#ffcf63]"><Icon name="calendar" /></span>

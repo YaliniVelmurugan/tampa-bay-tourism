@@ -37,8 +37,14 @@ without the events proxy. Recover from them deliberately, not wholesale; they ex
 - `src/PlacesPage.tsx` — `/places` and `/places/:category`; renders the category grid and one section component
 - `src/NatureSection.tsx`, `src/RestaurantsSection.tsx`, `src/ThemeParksSection.tsx` — per-category listings
 - `src/ThingsToDoPage.tsx` — `/things-to-do`, the top-10 list and "Family fun & adventures"; self-contained
-  (its attraction data, icons and Wikimedia photo credits are inline, not in `src/resources/`)
+  (its attraction data and icons are inline, not in `src/resources/`)
+- `src/thingsToDoImageCredits.ts` — every Things to Do photo: Commons URL, alt text, creator, licence and
+  licence URL, keyed by id; an attraction references one with `imageCredit`, and a card with no id (or whose
+  photo fails to load) falls back to a gradient panel
 - `src/tampaEvents.ts` — shared events module: `EventItem`, `fetchEvents`, `DAYS_AHEAD`, date helpers
+- `src/tampaWeather.ts` — current Tampa conditions from Open-Meteo, with the WMO code table
+- `src/WeatherCard.tsx` — the "Right now in Tampa" card that reads it
+- `src/TripEssentials.tsx` — the four "Good to know" blocks and the resources each one opens
 - `src/resources/*.json` — the venue data (`restaurants.json`, `themeParks.json`)
 - `src/restaurantData.ts`, `src/themeParkData.ts` — typed loaders + runtime validation
 - `src/restaurantImageCredits.ts` — photo credit records keyed by id
@@ -90,6 +96,34 @@ Tribe Events API (`https://thatssotampa.com/wp-json/tribe/events/v1/events`) bec
 headers. The proxy exists in `server` **and** `preview`, so it works under `pnpm dev` and `pnpm preview`
 only — a plain static deploy of `dist/` has no proxy and the feed will fail. The page has loading / error
 states; requests are aborted via `AbortController` on unmount.
+
+## Current weather
+
+The "Right now in Tampa" card on the home page (`src/WeatherCard.tsx`) — the yellow panel over the
+photo in the "Your trip, made easy" section — shows Tampa's temperature and sky from
+[Open-Meteo](https://open-meteo.com): `fetchCurrentWeather` in `src/tampaWeather.ts` reads
+`/v1/forecast` for downtown Tampa and maps the WMO `weather_code` to a condition, a label and a glyph.
+
+Open-Meteo needs no API key and sends `Access-Control-Allow-Origin: *`, so — unlike the events feed —
+it needs no proxy and keeps working in a static production build. Keep it that way: no key, no proxy entry.
+
+The card fetches on mount, refreshes every `WEATHER_REFRESH_MS` (10 minutes), and renders `null` while
+loading or if the request fails, so a dead feed leaves the photo looking normal instead of showing an error
+or a made-up temperature. `shortCondition()` supplies the one word after the degrees ("84° & Sunny").
+
+## "Good to know" blocks
+
+`src/TripEssentials.tsx` holds the four blocks at the foot of the "Your trip, made easy" section:
+Visitor guide, Weather & seasons, Getting around, Plan your stay. The tiles keep their original two-up
+place in the section's right-hand column; clicking one opens a single shared panel directly beneath them,
+so the 2×2 grid never reflows around an expanding card. The buttons carry `aria-expanded` and `aria-controls`, and the panel is always
+in the DOM with `hidden` toggled, so the markup stays valid when nothing is open.
+
+Each block is a list of resources in the `essentials` array: a label, a one-line note, and an optional
+`href`. Entries without an `href` render as plain facts (the seasons advice). **Every link must point at
+an official source** — the City of Tampa, the operator of the service, the National Weather Service, or a
+page on this site — and must be checked before it is added. External links open in a new tab with
+`rel="noreferrer"`; internal ones are ordinary links.
 
 ## Styling
 

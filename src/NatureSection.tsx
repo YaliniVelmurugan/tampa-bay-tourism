@@ -1,4 +1,4 @@
-const naturePlaces = [
+export const naturePlaces = [
   {
     name: "Silver Springs",
     address: "5656 E Silver Springs Blvd, Silver Springs",
