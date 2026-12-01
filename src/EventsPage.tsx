@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { DAYS_AHEAD, addDays, fetchEvents, monthDay, occursOn, toDayKey, type EventItem } from './tampaEvents'
+import { SiteFooter, SkipLink } from './SitePage'
 
 type IconName = 'arrow' | 'calendar' | 'chevron' | 'menu' | 'pin' | 'search' | 'wave' | 'x'
 
@@ -86,6 +87,7 @@ export default function EventsPage() {
 
   return (
     <div className="min-h-screen bg-[#f7f3ea] text-[#113b3d]">
+      <SkipLink />
       <header className="absolute inset-x-0 top-0 z-30">
         <div className="mx-auto flex h-24 max-w-[1440px] items-center justify-between px-5 text-white sm:px-8 lg:px-12">
           <a href="/" className="group flex items-center gap-3" aria-label="Tampa Bay home">
@@ -133,7 +135,7 @@ export default function EventsPage() {
         )}
       </header>
 
-      <main>
+      <main id="main">
         <section className="hero relative flex min-h-[420px] items-end overflow-hidden px-5 pb-8 pt-[6.5rem] text-white sm:px-8 lg:min-h-[460px] lg:px-12 lg:pb-10">
           <div className="absolute inset-0">
             <img src="/images/tampa-waterfront.png" alt="" className="h-full w-full object-cover object-center" />
@@ -288,12 +290,7 @@ export default function EventsPage() {
         </section>
       </main>
 
-      <footer className="bg-[#082f31] px-5 py-7 text-white/60 sm:px-8">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-3 text-[10px] font-semibold tracking-[.12em] sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 TAMPA BAY · YOUR LOCAL EVENT GUIDE</p>
-          <a href="https://thatssotampa.com/events/" target="_blank" rel="noreferrer" className="transition hover:text-white">EVENT DETAILS SOURCED FROM THAT&apos;S SO TAMPA ↗</a>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

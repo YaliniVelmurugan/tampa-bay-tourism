@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { DAYS_AHEAD, addDays, fetchEvents, toDayKey, type EventItem } from './tampaEvents'
+import { SiteFooter, SkipLink } from './SitePage'
+import { creditLabel, thingsToDoImageCredits, type ThingsToDoImageCreditId } from './thingsToDoImageCredits'
 import TripEssentials from './TripEssentials'
 import WeatherCard from './WeatherCard'
 
@@ -38,28 +40,29 @@ function Icon({ name, className = 'h-5 w-5' }: { name: IconName; className?: str
   )
 }
 
-const attractions = [
+// The three cards under "Start here". Each one names a photo in src/thingsToDoImageCredits.ts, so
+// its alt text and its credit come from the same record the Things to Do page uses.
+const attractions: { category: string; title: string; place: string; url: string; imageCredit: ThingsToDoImageCreditId }[] = [
   {
     category: 'WILD ENCOUNTERS',
     title: 'The Florida Aquarium',
     place: 'Channel District',
     url: 'https://www.flaquarium.org/',
-    image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85',
+    imageCredit: 'floridaAquarium',
   },
   {
     category: 'LOCAL FLAVOR',
     title: 'Ybor City',
     place: 'Historic District',
     url: 'https://ybor.org/',
-    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/A_bit_of_old_Spain_as_seen_at_Ybor_City%2C_Tampa%2C_Florida.jpg/1280px-A_bit_of_old_Spain_as_seen_at_Ybor_City%2C_Tampa%2C_Florida.jpg',
-    imageCredit: 'https://commons.wikimedia.org/wiki/File:A_bit_of_old_Spain_as_seen_at_Ybor_City,_Tampa,_Florida.jpg',
+    imageCredit: 'yborCity',
   },
   {
     category: 'ON THE WATER',
     title: 'Riverwalk',
     place: 'Downtown Tampa',
     url: 'https://thetampariverwalk.com/',
-    image: 'https://images.unsplash.com/photo-1602088113235-229c19758e9f?auto=format&fit=crop&w=900&q=85',
+    imageCredit: 'riverwalk',
   },
 ]
 
@@ -76,6 +79,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [saved, setSaved] = useState<string[]>([])
   const [query, setQuery] = useState('')
+  const [signedUp, setSignedUp] = useState(false)
   const [events, setEvents] = useState<EventItem[]>([])
   const [eventsStatus, setEventsStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [todayKey] = useState(() => toDayKey(new Date()))
@@ -112,9 +116,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#f7f3ea] text-[#113b3d]">
+      <SkipLink />
       <header className="absolute inset-x-0 top-0 z-30">
         <div className="mx-auto flex h-24 max-w-[1440px] items-center justify-between px-5 text-white sm:px-8 lg:px-12">
-          <a href="#" className="group flex items-center gap-3" aria-label="Tampa Bay home">
+          <a href="/" className="group flex items-center gap-3" aria-label="Tampa Bay home">
             <span className="grid h-11 w-11 place-items-center rounded-full border border-white/50 bg-white/10 backdrop-blur">
               <Icon name="wave" className="h-6 w-6" />
             </span>
@@ -160,7 +165,7 @@ export default function App() {
         )}
       </header>
 
-      <main>
+      <main id="main">
         <section className="hero relative flex min-h-[420px] items-end overflow-hidden px-5 pb-8 pt-[6.5rem] text-white sm:px-8 lg:min-h-[460px] lg:px-12 lg:pb-10">
           <div className="absolute inset-0">
             <img src="/images/tampa-waterfront.png" alt="Downtown Tampa waterfront glowing at sunset" className="h-full w-full object-cover" />
@@ -247,9 +252,10 @@ export default function App() {
             <div className="mt-14 grid gap-5 md:grid-cols-3">
               {attractions.map((item, index) => {
                 const isSaved = saved.includes(item.title)
+                const credit = thingsToDoImageCredits[item.imageCredit]
                 return (
                   <article key={item.title} className={`group relative min-h-[470px] overflow-hidden rounded-[1.35rem] ${index === 1 ? 'md:translate-y-8' : ''}`}>
-                    <img src={item.image} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                    <img src={credit.src} alt={credit.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#082f31]/90 via-transparent to-black/10" />
                     <button
                       onClick={() => toggleSaved(item.title)}
@@ -267,11 +273,9 @@ export default function App() {
                       <a href={item.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-[10px] font-bold tracking-[.18em] text-[#ffcf63] hover:text-white">
                         VISIT WEBSITE <Icon name="arrow" className="h-4 w-4" />
                       </a>
-                      {item.imageCredit && (
-                        <a href={item.imageCredit} target="_blank" rel="noreferrer" className="mt-2 inline-block text-[8px] text-white/60 underline underline-offset-2">
-                          Image: Tichnor Brothers Collection, Boston Public Library · CC BY-SA 4.0
-                        </a>
-                      )}
+                      <a href={credit.sourceUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-[9px] text-white/70 underline underline-offset-2 hover:text-white">
+                        Photo: {creditLabel(credit)}
+                      </a>
                     </div>
                   </article>
                 )
@@ -365,29 +369,46 @@ export default function App() {
             )}
           </div>
         </section>
-      </main>
-
-      <footer id="about" className="bg-[#082f31] px-5 pb-8 pt-16 text-white sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-[1344px]">
-          <div className="grid gap-12 border-b border-white/15 pb-14 lg:grid-cols-[1.2fr_.8fr]">
+        <section id="about" className="bg-[#082f31] px-5 pb-16 pt-16 text-white sm:px-8 lg:px-12">
+          <div className="mx-auto grid max-w-[1344px] gap-12 lg:grid-cols-[1.2fr_.8fr]">
             <div>
-              <p className="font-display text-4xl leading-tight sm:text-5xl">Let Tampa brighten<br />your inbox.</p>
+              <h2 className="font-display text-4xl leading-tight sm:text-5xl">Let Tampa brighten<br />your inbox.</h2>
               <p className="mt-4 text-sm text-white/60">Fresh events, local finds, and travel inspiration—sunshine included.</p>
             </div>
-            <form className="self-end" onSubmit={(event) => event.preventDefault()}>
-              <label className="text-[10px] font-bold tracking-[.2em] text-[#ffcf63]">YOUR EMAIL ADDRESS</label>
+            <form
+              className="self-end"
+              onSubmit={(event) => {
+                event.preventDefault()
+                setSignedUp(true)
+              }}
+            >
+              <label htmlFor="newsletter-email" className="text-[10px] font-bold tracking-[.2em] text-[#ffcf63]">
+                YOUR EMAIL ADDRESS
+              </label>
               <div className="mt-3 flex border-b border-white/40 pb-3">
-                <input type="email" required placeholder="hello@example.com" className="flex-1 bg-transparent outline-none placeholder:text-white/35" />
-                <button className="flex items-center gap-2 text-xs font-bold tracking-[.13em]">SIGN ME UP <Icon name="arrow" className="h-4 w-4" /></button>
+                <input
+                  id="newsletter-email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="hello@example.com"
+                  className="flex-1 bg-transparent outline-none placeholder:text-white/35"
+                />
+                <button type="submit" className="flex items-center gap-2 text-xs font-bold tracking-[.13em]">
+                  SIGN ME UP <Icon name="arrow" className="h-4 w-4" />
+                </button>
               </div>
+              <p className="mt-3 text-xs leading-5 text-white/55" role="status">
+                {signedUp
+                  ? 'Thanks — you are on the list. We only use your address for the newsletter, and you can leave at any time.'
+                  : 'One email a month. We never pass your address on; see our privacy page.'}
+              </p>
             </form>
           </div>
-          <div className="flex flex-col gap-5 pt-7 text-[10px] font-semibold tracking-[.12em] text-white/45 sm:flex-row sm:items-center sm:justify-between">
-            <p>© 2025 TAMPA BAY VISITOR BUREAU</p>
-            <div className="flex gap-6"><a href="#">PRIVACY</a><a href="#">ACCESSIBILITY</a><a href="#">CONTACT</a></div>
-          </div>
-        </div>
-      </footer>
+        </section>
+      </main>
+
+      <SiteFooter />
     </div>
   )
 }

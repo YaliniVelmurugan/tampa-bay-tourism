@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import NatureSection from "./NatureSection";
 import RestaurantsSection from "./RestaurantsSection";
 import ThemeParksSection from "./ThemeParksSection";
+import { SiteFooter, SkipLink } from "./SitePage";
 
 type IconName = "arrow" | "chevron" | "menu" | "pin" | "search" | "wave" | "x";
 
@@ -128,6 +129,7 @@ export default function PlacesPage({
 
   return (
     <div className="min-h-screen bg-[#f7f3ea] text-[#113b3d]">
+      <SkipLink />
       <header
         className={
           selectedCategory ? "relative z-30 bg-[#082f31]" : "absolute inset-x-0 top-0 z-30"
@@ -200,7 +202,7 @@ export default function PlacesPage({
         )}
       </header>
 
-      <main>
+      <main id="main">
         {selectedCategory === null && (
           <>
             <section className="hero relative flex min-h-[420px] items-end overflow-hidden px-5 pb-8 pt-[6.5rem] text-white sm:px-8 lg:min-h-[460px] lg:px-12 lg:pb-10">
@@ -331,18 +333,7 @@ export default function PlacesPage({
           )}
       </main>
 
-      <footer className="bg-[#082f31] px-5 py-8 text-white sm:px-8 lg:px-12">
-        <div className="mx-auto flex max-w-[3144px] flex-col gap-5 text-[10px] font-semibold tracking-[.12em] text-white/55 sm:flex-row sm:items-center sm:justify-between">
-          <a href="/" className="font-display text-lg tracking-normal text-white">
-            TAMPA BAY · FLORIDA
-          </a>
-          <p>© 2025 TAMPA BAY VISITOR BUREAU</p>
-          <div className="flex gap-6">
-            <a href="/#about">CONTACT</a>
-            <a href="/#about">ACCESSIBILITY</a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

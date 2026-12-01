@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import EventsPage from './EventsPage'
 import HomePage from './HomePage'
+import InfoPage from './InfoPage'
 import PlacesPage from './PlacesPage'
 import SearchPage from './SearchPage'
 import ThingsToDoPage from './ThingsToDoPage'
@@ -21,6 +22,10 @@ const placeCategories: Record<string, string> = {
 function route(path: string): { meta: PageMeta; page: React.ReactNode } {
   if (path === '/events') return { meta: pageMeta.events, page: <EventsPage /> }
   if (path === '/things-to-do') return { meta: pageMeta.thingsToDo, page: <ThingsToDoPage /> }
+
+  if (path === '/contact') return { meta: pageMeta.contact, page: <InfoPage topic="contact" /> }
+  if (path === '/accessibility') return { meta: pageMeta.accessibility, page: <InfoPage topic="accessibility" /> }
+  if (path === '/privacy') return { meta: pageMeta.privacy, page: <InfoPage topic="privacy" /> }
 
   if (path === '/search') {
     const query = new URLSearchParams(window.location.search).get('q') ?? ''

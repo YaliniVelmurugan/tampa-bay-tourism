@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { attractions, familyAdventures, type Attraction } from './thingsToDoData'
 import { creditLabel, thingsToDoImageCredits } from './thingsToDoImageCredits'
+import { SiteFooter, SkipLink } from './SitePage'
 
 type IconName = 'arrow' | 'chevron' | 'compass' | 'menu' | 'pin' | 'wave' | 'x'
 
@@ -85,6 +86,7 @@ export default function ThingsToDoPage() {
 
   return (
     <div className="min-h-screen bg-[#f7f3ea] text-[#113b3d]">
+      <SkipLink />
       <header className="absolute inset-x-0 top-0 z-30">
         <div className="mx-auto flex h-24 max-w-[1440px] items-center justify-between px-5 text-white sm:px-8 lg:px-12">
           <a href="/" className="group flex items-center gap-3" aria-label="Tampa Bay home">
@@ -124,7 +126,7 @@ export default function ThingsToDoPage() {
         )}
       </header>
 
-      <main>
+      <main id="main">
         <section className="hero relative flex min-h-[420px] items-end overflow-hidden px-5 pb-8 pt-[6.5rem] text-white sm:px-8 lg:min-h-[460px] lg:px-12 lg:pb-10">
           <div className="absolute inset-0">
             <img src="/images/tampa-waterfront.png" alt="" className="h-full w-full object-cover object-center" />
@@ -183,12 +185,7 @@ export default function ThingsToDoPage() {
         </section>
       </main>
 
-      <footer className="bg-[#082f31] px-5 py-7 text-white/60 sm:px-8">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-3 text-[10px] font-semibold tracking-[.12em] sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 TAMPA BAY VISITOR BUREAU</p>
-          <a href="/" className="transition hover:text-white">BACK TO HOME</a>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }
