@@ -52,5 +52,33 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:HOS_Shop_of_Horrors_2009.jpg",
     "license": "Public domain",
     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "strawberryShortcake": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Strawberry_shortcake_on_white_plate%2C_March_2009.jpg/960px-Strawberry_shortcake_on_white_plate%2C_March_2009.jpg",
+    "alt": "A strawberry shortcake with whipped cream, the Florida Strawberry Festival's signature treat (illustrative photo)",
+    "title": "Strawberry shortcake on white plate, March 2009",
+    "creator": "Megan Chromik",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Strawberry_shortcake_on_white_plate,_March_2009.jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "illustrative": true
+  },
+  "stPeteDowntown": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Downtown_St._Petersburg_from_St._Pete_Pier.jpg/960px-Downtown_St._Petersburg_from_St._Pete_Pier.jpg",
+    "alt": "Downtown St. Petersburg towers beside the water, seen from the St. Pete Pier",
+    "title": "Downtown St. Petersburg from St. Pete Pier",
+    "creator": "Beyond My Ken",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Downtown_St._Petersburg_from_St._Pete_Pier.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "centennialPark": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Centennial_Park_Station%2C_Ybor_City%2C_Florida.jpg/960px-Centennial_Park_Station%2C_Ybor_City%2C_Florida.jpg",
+    "alt": "The covered streetcar stop at Centennial Park in Ybor City, where the Saturday Market is held",
+    "title": "Centennial Park Station, Ybor City, Florida",
+    "creator": "Pokemonprime",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Centennial_Park_Station,_Ybor_City,_Florida.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   }
 }

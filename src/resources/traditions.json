@@ -33,7 +33,7 @@
     "address": "303 Berryfest Pl, Plant City, FL 33563",
     "description": "A Hillsborough County tradition in Plant City, the strawberry capital of the region: strawberry shortcake, rides, exhibits and a daily concert series.",
     "url": "https://flstrawberryfestival.com/",
-    "imageCredit": ""
+    "imageCredit": "strawberryShortcake"
   },
   {
     "name": "St. Pete Pride",
@@ -45,7 +45,7 @@
     "address": "Downtown St. Petersburg, FL 33701",
     "description": "A parade and street festival through downtown St. Petersburg, across the bay from Tampa. Look at the organisers' site for this year's dates and schedule.",
     "url": "https://www.stpetepride.org/",
-    "imageCredit": ""
+    "imageCredit": "stPeteDowntown"
   },
   {
     "name": "Howl-O-Scream at Busch Gardens",
@@ -107,6 +107,6 @@
     "address": "1800 E 8th Ave, Tampa, FL 33605",
     "description": "A free open-air market at Centennial Park in Ybor City: local produce, plants, food and handmade goods. Check the market's site for this season's hours.",
     "url": "https://ybormarket.com/",
-    "imageCredit": ""
+    "imageCredit": "centennialPark"
   }
 ]

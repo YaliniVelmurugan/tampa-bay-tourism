@@ -79,13 +79,13 @@ function SiteHeader({ current }: { current?: string }) {
   return (
     <header className="bg-[#113b3d]">
       <div className="mx-auto flex h-24 max-w-[1440px] items-center justify-between px-5 text-white sm:px-8 lg:px-12">
-        <a href="/" className="flex items-center gap-3" aria-label="Tampa Bay home">
+        <a href="/" className="flex items-center gap-3" aria-label="Tampa Bay Visitors Bureau home">
           <span className="grid h-11 w-11 place-items-center rounded-full border border-white/50 bg-white/10">
             <SiteIcon name="wave" className="h-6 w-6" />
           </span>
           <span className="leading-none">
             <strong className="block font-display text-[1.35rem] font-normal tracking-wide">TAMPA BAY</strong>
-            <span className="mt-1 block text-[9px] font-bold tracking-[.34em] text-white/75">FLORIDA</span>
+            <span className="mt-1 block text-[9px] font-bold tracking-[.2em] text-white/75">VISITORS BUREAU</span>
           </span>
         </a>
 
@@ -167,11 +167,11 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1344px]">
         <div className="grid gap-10 border-b border-white/15 pb-12 sm:grid-cols-2 lg:grid-cols-[1.1fr_repeat(3,.63fr)]">
           <div>
-            <a href="/" className="flex items-center gap-3" aria-label="Tampa Bay home">
+            <a href="/" className="flex items-center gap-3" aria-label="Tampa Bay Visitors Bureau home">
               <span className="grid h-11 w-11 place-items-center rounded-full border border-white/40">
                 <SiteIcon name="wave" className="h-6 w-6" />
               </span>
-              <span className="font-display text-xl">TAMPA BAY</span>
+              <span className="font-display text-xl">TAMPA BAY VISITORS BUREAU</span>
             </a>
             <p className="mt-4 max-w-xs text-sm leading-6 text-white/60">
               A visitor guide to Tampa, Florida: what to see, what is on this week, and what you need to know before
@@ -200,7 +200,7 @@ export function SiteFooter() {
         </div>
 
         <div className="flex flex-col gap-4 pt-7 text-[10px] font-semibold tracking-[.12em] text-white/45 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 TAMPA BAY VISITOR BUREAU · A STUDENT-BUILT VISITOR GUIDE</p>
+          <p>© 2026 TAMPA BAY VISITORS BUREAU · A STUDENT-BUILT VISITOR GUIDE</p>
           <div className="flex flex-wrap gap-6">
             <a href="/privacy" className="transition hover:text-white">PRIVACY</a>
             <a href="/accessibility" className="transition hover:text-white">ACCESSIBILITY</a>

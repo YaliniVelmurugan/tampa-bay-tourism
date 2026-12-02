@@ -91,13 +91,13 @@ export default function EventsPage() {
       <SkipLink />
       <header className="absolute inset-x-0 top-0 z-30">
         <div className="mx-auto flex h-24 max-w-[1440px] items-center justify-between px-5 text-white sm:px-8 lg:px-12">
-          <a href="/" className="group flex items-center gap-3" aria-label="Tampa Bay home">
+          <a href="/" className="group flex items-center gap-3" aria-label="Tampa Bay Visitors Bureau home">
             <span className="grid h-11 w-11 place-items-center rounded-full border border-white/50 bg-white/10 backdrop-blur">
               <Icon name="wave" className="h-6 w-6" />
             </span>
             <span className="leading-none">
               <strong className="block font-display text-[1.35rem] font-normal tracking-wide">TAMPA BAY</strong>
-              <span className="mt-1 block text-[9px] font-bold tracking-[.34em] text-white/75">FLORIDA</span>
+              <span className="mt-1 block text-[9px] font-bold tracking-[.2em] text-white/75">VISITORS BUREAU</span>
             </span>
           </a>
           <nav className="hidden items-center gap-4 text-[10px] font-bold tracking-[.13em] lg:flex xl:gap-8 xl:text-[12px]">

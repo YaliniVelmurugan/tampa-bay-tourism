@@ -37,12 +37,13 @@
     "address": "1412 E 7th Ave, Tampa, FL 33605",
     "description": "Ybor City hotel named for cigar maker Ignacio Haya, built behind the historic Las Novedades facade.",
     "url": "https://hotelhaya.com/",
-    "image": "",
-    "imageAlt": "",
-    "imageSource": "",
-    "imageCredit": "",
-    "imageLicense": "",
-    "licenseUrl": ""
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Bedroom_Suite_-_Hotel_Pulitzer_%288697518713%29.jpg/960px-Bedroom_Suite_-_Hotel_Pulitzer_%288697518713%29.jpg",
+    "imageAlt": "Illustrative photo, not this hotel: a boutique hotel suite with a king bed and two armchairs",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Bedroom_Suite_-_Hotel_Pulitzer_(8697518713).jpg",
+    "imageCredit": "William J Sisti",
+    "imageLicense": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "illustrative": true
   },
   {
     "name": "Epicurean Hotel, Autograph Collection",
@@ -52,12 +53,13 @@
     "address": "1207 S Howard Ave, Tampa, FL 33606",
     "description": "Food-and-wine-themed hotel on South Howard Avenue in Tampa's SoHo district.",
     "url": "https://www.epicureanhotel.com/",
-    "image": "",
-    "imageAlt": "",
-    "imageSource": "",
-    "imageCredit": "",
-    "imageLicense": "",
-    "licenseUrl": ""
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Lounge_and_bar_at_Regatta_Hotel%2C_Brisbane_02.jpg/960px-Lounge_and_bar_at_Regatta_Hotel%2C_Brisbane_02.jpg",
+    "imageAlt": "Illustrative photo, not this hotel: a hotel lounge bar with a white tiled counter and copper fittings",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Lounge_and_bar_at_Regatta_Hotel,_Brisbane_02.jpg",
+    "imageCredit": "Kgbo",
+    "imageLicense": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "illustrative": true
   },
   {
     "name": "Le Méridien Tampa, The Courthouse",
@@ -82,12 +84,13 @@
     "address": "500 Channelside Dr, Tampa, FL 33602",
     "description": "Luxury EDITION hotel tower on Channelside Drive in downtown Tampa's Water Street district.",
     "url": "https://www.editionhotels.com/tampa/",
-    "image": "",
-    "imageAlt": "",
-    "imageSource": "",
-    "imageCredit": "",
-    "imageLicense": "",
-    "licenseUrl": ""
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Lobby_hall_with_couches_and_chandelier_at_The_Fullerton_Bay_Hotel_Singapore.jpg/960px-Lobby_hall_with_couches_and_chandelier_at_The_Fullerton_Bay_Hotel_Singapore.jpg",
+    "imageAlt": "Illustrative photo, not this hotel: a grand hotel lobby with a crystal chandelier and a polished floor",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Lobby_hall_with_couches_and_chandelier_at_The_Fullerton_Bay_Hotel_Singapore.jpg",
+    "imageCredit": "Basile Morin",
+    "imageLicense": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "illustrative": true
   },
   {
     "name": "JW Marriott Tampa Water Street",
@@ -97,12 +100,13 @@
     "address": "510 Water St, Tampa, FL 33602",
     "description": "Glass-clad high-rise in the Water Street district, near the convention center and arena.",
     "url": "https://www.marriott.com/en-us/hotels/tpajd-jw-marriott-tampa-water-street/overview/",
-    "image": "",
-    "imageAlt": "",
-    "imageSource": "",
-    "imageCredit": "",
-    "imageLicense": "",
-    "licenseUrl": ""
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Roosevelt_Hotel_New_Orleans_1_July_2009_Lobby_-_01.jpg/960px-Roosevelt_Hotel_New_Orleans_1_July_2009_Lobby_-_01.jpg",
+    "imageAlt": "Illustrative photo, not this hotel: a gilded hotel lobby with chandeliers and a mosaic floor",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Roosevelt_Hotel_New_Orleans_1_July_2009_Lobby_-_01.jpg",
+    "imageCredit": "Infrogmation",
+    "imageLicense": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "illustrative": true
   },
   {
     "name": "Tampa Marriott Water Street",
@@ -127,12 +131,13 @@
     "address": "725 S Harbour Island Blvd, Tampa, FL 33602",
     "description": "Waterfront hotel on Harbour Island, just across the channel from the Tampa Convention Center.",
     "url": "https://www.marriott.com/en-us/hotels/tpawh-the-westin-tampa-waterside/overview/",
-    "image": "",
-    "imageAlt": "",
-    "imageSource": "",
-    "imageCredit": "",
-    "imageLicense": "",
-    "licenseUrl": ""
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Junior_Suite_Bedroom_-_Westin_Ottawa_%2840586472474%29.jpg/960px-Junior_Suite_Bedroom_-_Westin_Ottawa_%2840586472474%29.jpg",
+    "imageAlt": "Illustrative photo, not this hotel: a Westin guest room with a king bed and warm bedside lamps",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Junior_Suite_Bedroom_-_Westin_Ottawa_(40586472474).jpg",
+    "imageCredit": "TravelingOtter",
+    "imageLicense": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "illustrative": true
   },
   {
     "name": "Grand Hyatt Tampa Bay",
@@ -157,12 +162,13 @@
     "address": "5223 N Orient Rd, Tampa, FL 33610",
     "description": "Casino hotel off I-4 at Orient Road and Hillsborough Avenue, about 10 minutes east of downtown Tampa.",
     "url": "https://casino.hardrock.com/tampa",
-    "image": "",
-    "imageAlt": "",
-    "imageSource": "",
-    "imageCredit": "",
-    "imageLicense": "",
-    "licenseUrl": ""
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Florida_2006%2C_Pool_at_Hotel_-_panoramio.jpg/960px-Florida_2006%2C_Pool_at_Hotel_-_panoramio.jpg",
+    "imageAlt": "Illustrative photo, not this hotel: a palm-lined hotel pool with blue loungers in Florida",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Florida_2006,_Pool_at_Hotel_-_panoramio.jpg",
+    "imageCredit": "Robande",
+    "imageLicense": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "illustrative": true
   },
   {
     "name": "Opal Sands Resort",

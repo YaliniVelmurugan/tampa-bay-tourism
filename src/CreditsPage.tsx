@@ -95,7 +95,7 @@ const groups: CreditGroup[] = [
   },
   {
     heading: 'Hospitality',
-    note: 'Photographs on the Hospitality category page. A hotel with no freely licensed photo shows a plain panel instead, so it has no entry here.',
+    note: 'Photographs on the Hospitality category page. No freely licensed photo exists for some hotels, so their cards show a photo of a similar hotel, marked illustrative, with its own credit here.',
     credits: hotels
       .filter((hotel) => hotel.image)
       .map((hotel) => ({

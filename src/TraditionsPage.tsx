@@ -42,6 +42,11 @@ function TraditionHeader({ tradition }: { tradition: Tradition }) {
         className="h-full w-full object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#082f31] via-[#082f31]/55 to-transparent" />
+      {credit.illustrative && (
+        <span className="absolute left-3 top-3 rounded-full bg-[#ffcf63] px-2.5 py-1 text-[9px] font-bold tracking-[.08em] text-[#113b3d]">
+          ILLUSTRATIVE PHOTO
+        </span>
+      )}
       <div className="absolute inset-x-0 bottom-0 px-6 pb-9">{label}</div>
       <a
         href={credit.sourceUrl}

@@ -42,6 +42,8 @@ export type TraditionImageCredit = {
   sourceUrl: string;
   license: string;
   licenseUrl: string;
+  /** True when the photo is an example of the subject (a dish, say) rather than the event itself. */
+  illustrative?: boolean;
 };
 
 export type SeasonGuide = {
@@ -88,7 +90,7 @@ function isImageCredit(value: unknown): value is TraditionImageCredit {
 
   return ["src", "alt", "title", "creator", "sourceUrl", "license", "licenseUrl"].every(
     (field) => typeof value[field] === "string" && value[field] !== "",
-  );
+  ) && (value.illustrative === undefined || typeof value.illustrative === "boolean");
 }
 
 function isSeasonGuide(value: unknown): value is SeasonGuide {

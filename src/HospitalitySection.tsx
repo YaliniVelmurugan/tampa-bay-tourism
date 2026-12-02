@@ -75,6 +75,11 @@ function HotelImage({ hotel }: { hotel: Hotel }) {
         onError={() => setFailed(true)}
         className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
       />
+      {hotel.illustrative && (
+        <span className="absolute left-2 top-2 rounded-full bg-[#ffcf63] px-2.5 py-1 text-[9px] font-bold tracking-[.08em] text-[#113b3d]">
+          ILLUSTRATIVE PHOTO · NOT THIS HOTEL
+        </span>
+      )}
       <span className="absolute bottom-2 left-2 rounded-full bg-[#082f31]/85 px-2.5 py-1 text-[9px] font-medium text-white">
         Photo: {hotel.imageCredit} · {hotel.imageLicense}
       </span>

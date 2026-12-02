@@ -28,6 +28,8 @@ export type Hotel = {
   imageCredit: string;
   imageLicense: string;
   licenseUrl: string;
+  /** True when the photo shows a similar hotel rather than this one; the card says so. */
+  illustrative?: boolean;
 };
 
 const stayTypeSet = new Set<string>(stayTypes);
@@ -57,7 +59,9 @@ function isHotel(value: unknown): value is Hotel {
     typeof record.description === "string" &&
     typeof record.url === "string" &&
     imagesAreStrings &&
-    imageIsComplete
+    imageIsComplete &&
+    (record.illustrative === undefined ||
+      (typeof record.illustrative === "boolean" && (!record.illustrative || record.image !== "")))
   );
 }
 
