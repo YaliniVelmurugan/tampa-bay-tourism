@@ -154,10 +154,32 @@ Notes:
 
 ---
 
+## Latest self-audit (2 December 2026)
+
+Scored by Claude against this rubric with browser checks. The presentation sections (3 and 4) are not scored here.
+
+| Item | Points | Score | Evidence and remaining deductions |
+|---|---:|---:|---|
+| 1a Topic clarity | 10 | 9 | Header and footer read "Tampa Bay Visitors Bureau"; page titles still say "Visit Tampa Bay" |
+| 1b Appeal & polish | 10 | 9 | Free sunset banner, photos on every card; six hotel cards and the Strawberry Festival card use labelled illustrative photos |
+| 1c Required elements | 15 | 15 | Attractions, events, festivals, traditions, seasons, resources, search, saved trip, weather and map links all present |
+| 1d Sources & copyright | 15 | 14 | Every photo has a credit record and appears on /credits; facts from venue sites are not yet listed as sources |
+| 2a Cross-device | 10 | 9 | 16 pages clean at 375px and key pages at 768px, no sideways scroll or broken images; emulation only, one browser |
+| 2b Navigation & links | 10 | 9 | "Festivals & seasons" in every menu; the live events feed works on the hosted site; some venue links block automated checks |
+| **Website total** | **70** | **65** | |
+
+Topic checklist: attractions, businesses, events, festivals, resources, activities, local traditions, seasonal events, points of interest and a first-time-visitor path are all present.
+
+Presenting the hosted site: https://tampabayvisitorsbureau.com. Rule 4a forbids QR codes or links for judges, so demonstrate on your own devices and keep an offline backup (local build with `pnpm preview`).
+
+---
+
 ## Action items
 
 | Item to fix | Rubric section | Owner | Done |
 |---|---|---|:---:|
-| | | | ☐ |
-| | | | ☐ |
-| | | | ☐ |
+| Re-check festival dates and open the links that block bots (State Fair, Marriott, Hyatt, Disney, weather.gov) | 1d, 2b | | ☐ |
+| Replace illustrative hotel photos with real ones | 1b | | ☐ |
+| Credit the official venue sites as the source of facts | 1d | | ☐ |
+| Test on a real phone, tablet and a second browser | 2a | | ☐ |
+| Confirm this year's topic and the rules on tool help with the adviser | all | | ☐ |

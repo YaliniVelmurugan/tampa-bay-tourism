@@ -26,13 +26,15 @@ Those two commits are still reachable as dangling objects (`git show dc7034e`, `
 hold work that is **not** in `main`: a `README.md` documenting every page and the events feed — which
 `todo.md` already links to — plus a different `EventsPage`/`HomePage` split and a `vite.config.ts`
 without the events proxy. Recover from them deliberately, not wholesale; they expire with `git gc`.
+A fresh `README.md` and `DESIGN.md` have since been written from the current source, so that old README is not needed.
 
 ## Structure
 
 - `index.html` — Vite shell with `#root` and `figma:` comment markers (Figma injects title/lang/head)
 - `src/main.tsx` — mounts `App` in StrictMode, imports `src/index.css`
 - `src/App.tsx` — **the router** (see below)
-- `src/HomePage.tsx` — landing page; its sections are anchors: `#discover`, `#plan`, `#events`, `#about`
+- `src/HomePage.tsx` — landing page; its sections, top to bottom, are anchors: `#discover`, `#plan`, `#events`, `#places`, `#traditions` (the
+  "Festivals & traditions" teaser), `#about`
 - `src/EventsPage.tsx` — `/events`, live event feed with search, date filter, free-only, list/calendar views
 - `src/PlacesPage.tsx` — `/places` and `/places/:category`; renders the category grid and one section component;
   only categories in `listedPlaceCategories` (`placeCategoryData.ts`) appear in the grid and in the home page's "Places to go" block (Shopping, Entertainment and Family fun are hidden until built)
@@ -43,6 +45,9 @@ without the events proxy. Recover from them deliberately, not wholesale; they ex
 - `src/TraditionsPage.tsx` — `/festivals`, the festivals, traditions and best-time-to-visit-by-season guide, with season and type filters
 - `src/traditionData.ts` — loader for `resources/traditions.json` and `resources/seasons.json`; every record names an official `url`, and
   dates that move each year are described in words ("early February") rather than hard-coded
+- `src/resources/traditionImageCredits.json` — the photo credit for each festival card, keyed by id (`imageCredit` in
+  `traditions.json`; `""` means a gradient panel). `illustrative: true` marks a photo that is an example of the subject
+  (a shortcake for the Strawberry Festival) rather than the event, and the card says so
 - `src/thingsToDoData.ts` — loader for the Things to Do listings (`attractions`, `familyAdventures`); they sit
   beside the page so the search index can read them too
 - `src/thingsToDoImageCredits.ts` — every Things to Do photo: Commons URL, alt text, creator, licence and
@@ -57,10 +62,15 @@ without the events proxy. Recover from them deliberately, not wholesale; they ex
 - `src/thingsToDoData.ts`, `src/restaurantData.ts`, `src/themeParkData.ts`, `src/natureData.ts`, `src/hotelData.ts`,
   `src/placeCategoryData.ts` — typed loaders + runtime validation, one per JSON file
 - `src/restaurantImageCredits.ts` — photo credit records keyed by id
-- `src/siteImageCredits.ts` — photos belonging to the site rather than a listing: the banner photo (`tampaHero`, served
-  from `public/images/tampa-hero.jpg`, shown with a `HeroCredit` badge on Home, Events, Things to do and Places) and
-  the home-page skyline. Every photo on the site must have a record here or in another credit module
-- `src/SitePage.tsx` — the shared chrome: `SkipLink`, the solid header, `SiteFooter` and the `SitePage` shell
+- `src/siteImageCredits.ts` — photos belonging to the site rather than a listing: the banner photo (`tampaHero`,
+  "Courtney Campbell Sunset" by Gregory Urbano, CC BY 2.0, served from `public/images/tampa-hero.jpg` and shown with a
+  `HeroCredit` badge on Home, Events, Things to do and Places), the home-page skyline and the Theme parks thumbnail
+  (`cheetahHunt`). Every photo on the site must have a record here or in another credit module
+- `src/SitePage.tsx` — the shared chrome: `SkipLink`, the solid header, `SiteFooter` and the `SitePage` shell. The brand
+  wordmark reads **TAMPA BAY / VISITORS BUREAU** in the header and footer, and the link's `aria-label` says "Tampa Bay
+  Visitors Bureau home"; the four hero pages repeat the wordmark and the nav, so change all five together
+- `DESIGN.md` — the design system (brand, colour, type, spacing, components, imagery rules); `README.md` — the overview;
+  `deploy/aws/DEPLOY.md` — how the live site is hosted and updated
 - `src/siteMeta.ts` — the per-page title, description, Open Graph tags and canonical link
 - `src/searchIndex.ts` — one searchable index over every listing and section, with the ranking
 - `src/SearchPage.tsx` — `/search?q=`, results grouped by kind, live events included
@@ -113,6 +123,10 @@ Each record carries a description, official `url`, and full `address`. Keep imag
 licence with the data (`themeParks.json` and `nature.json` carry the fields inline; `thingsToDo.json` and
 `restaurants.json` name an id in a credit module) and show the attribution in the UI.
 
+When no free photo of a venue exists, a card may show a photo of a similar place **only if it is labelled**: set
+`illustrative: true` (hotels do this in `hotels.json`; festivals in `traditionImageCredits.json`), word the alt text "Illustrative photo…",
+and keep the full credit. The card then shows a yellow "ILLUSTRATIVE PHOTO" tag. Never present such a photo as the venue itself.
+
 A component should never hold a listing array. If you are about to paste records into a `.tsx`, put them in
 `src/resources/` and add a loader instead — `/credits` and the search index both read the loaders, so data
 that lives in a component is invisible to them.
@@ -128,8 +142,27 @@ the address, put it inside the same link. External map links open with `target="
 `src/tampaEvents.ts` (shared by the home page and `/events`) fetches `/api/tampa-events`, which `vite.config.ts` proxies to That's So Tampa's WordPress
 Tribe Events API (`https://thatssotampa.com/wp-json/tribe/events/v1/events`) because that API sends no CORS
 headers. The proxy exists in `server` **and** `preview`, so it works under `pnpm dev` and `pnpm preview`
-only — a plain static deploy of `dist/` has no proxy and the feed will fail. The page has loading / error
+only. A plain static host has no proxy and the feed would fail, so the AWS site (see Hosting on AWS) forwards it with a
+CloudFront Function. The page has loading / error
 states; requests are aborted via `AbortController` on unmount.
+
+## Hosting on AWS
+
+The site is live at **https://tampabayvisitorsbureau.com** (also `www.`). It is the static `dist/` build in a private S3
+bucket, served over HTTPS by CloudFront (distribution `fbla-web`, `d2io7db5vcou15.cloudfront.net`) with an ACM
+certificate and Route 53 alias records (A and AAAA) for both names. The live site was set up by hand in the AWS console.
+Settings the site depends on:
+
+- **Default root object** `index.html`.
+- **Custom error responses** 403 and 404 → `/index.html` with status 200 (TTL 0). The app reads the address itself, so
+  `/events`, `/festivals` and the rest have no file in the bucket.
+- **Events proxy:** a second origin `thatssotampa.com` (HTTPS only) and a behaviour for `/api/tampa-events` using the managed
+  CachingDisabled and AllViewerExceptHostHeader policies plus a viewer-request CloudFront Function, `events-rewrite`, that
+  sets the URI to `/wp-json/tribe/events/v1/events`. If the proxy in `vite.config.ts` changes, change the Function too.
+
+To publish a new version: `pnpm build`, upload the contents of `dist/` to the bucket (overwrite), then create a CloudFront
+invalidation for `/*`. Full steps and troubleshooting are in `deploy/aws/DEPLOY.md`. `deploy/aws/template.yaml` and
+`deploy.ps1` describe the same setup as CloudFormation; they have not been run.
 
 ## Current weather
 
@@ -171,7 +204,7 @@ result and a shared link show.
 
 ## Search
 
-`src/searchIndex.ts` builds one index from `thingsToDoData`, `restaurants`, `themeParks`, `naturePlaces` and
+`src/searchIndex.ts` builds one index from `thingsToDoData`, `restaurants`, `themeParks`, `naturePlaces`, `hotels`, `traditions` and
 a hand-written list of the site's own sections. `searchSite(query)` requires **every** word of the query to
 match something, and ranks a title match above a category match above a description match.
 
@@ -191,7 +224,7 @@ device, and `/privacy` says so — keep those two true of each other.
 ## Credits and the information pages
 
 `/credits` is assembled from the credit modules themselves (`thingsToDoImageCredits`,
-`restaurantImageCredits`, `themeParks`, `naturePlaces`, `siteImageCredits`), so a photo cannot appear on a
+`restaurantImageCredits`, `themeParks`, `naturePlaces`, `hotels`, `traditionImageCredits`, `siteImageCredits`), so a photo cannot appear on a
 page and be missing from the list. Add a photo to its credit module and it appears there automatically.
 
 `/contact`, `/accessibility` and `/privacy` live in `src/InfoPage.tsx`. Everything they say has to stay true
@@ -226,4 +259,6 @@ mobile nav is a toggled panel, desktop nav appears at `lg:`.
   only place the default `<title>` can be set; everything per-page goes through `src/siteMeta.ts`.
 - Figma Make plugins in `vite.config.ts` (error-overlay replay, refresh-boundary fallback, stories kit,
   site configuration) are platform infrastructure; leave them in place.
-- Remote is `github.com/YaliniVelmurugan/tampa-bay-tourism`, branch `main`.
+- Remote is `github.com/YaliniVelmurugan/tampa-bay-tourism`, branch `main`. Pushes from a terminal here get a 403 with the
+  saved credential; pushing from the IntelliJ copy (`C:\Users\svelm\IdeaProjects\tampa-bay-tourism`) works.
+- Every external link must be one you have opened: `floridastatefair.com` and Marriott/Hyatt pages block automated checks.
