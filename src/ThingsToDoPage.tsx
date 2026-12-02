@@ -125,6 +125,7 @@ export default function ThingsToDoPage() {
             <a className="nav-link text-[#ffcf63]" href="/things-to-do" aria-current="page">THINGS TO DO</a>
             <a className="nav-link" href="/events">EVENTS</a>
             <a className="nav-link" href="/places">PLACES TO GO</a>
+            <a className="nav-link" href="/#traditions"><span className="xl:hidden">FESTIVALS</span><span className="hidden xl:inline">FESTIVALS &amp; SEASONS</span></a>
             <a className="nav-link" href="/#plan">PLAN YOUR TRIP</a>
             <a className="nav-link" href="/#about">OUR TAMPA</a>
           </nav>
@@ -144,6 +145,7 @@ export default function ThingsToDoPage() {
               ['Things to do', '/things-to-do'],
               ['Events', '/events'],
               ['Places to go', '/places'],
+              ['Festivals & seasons', '/#traditions'],
               ['Plan your trip', '/#plan'],
               ['Our Tampa', '/#about'],
               ['My trip', '/trip'],

@@ -2,82 +2,111 @@
   {
     "name": "Gasparilla Pirate Fest",
     "kind": "Festival",
-    "seasons": ["Winter"],
+    "seasons": [
+      "Winter"
+    ],
     "when": "Late January — Saturday 30 January 2027",
     "address": "Downtown Tampa, FL 33602",
     "description": "Tampa's signature celebration. Costumed pirates \"invade\" the city from the water, then a parade of krewes and floats follows through downtown. Children's Gasparilla, a family-friendly parade, runs the weekend before.",
-    "url": "https://gasparillapiratefest.com/"
+    "url": "https://gasparillapiratefest.com/",
+    "imageCredit": "gasparillaShip"
   },
   {
     "name": "Florida State Fair",
     "kind": "Festival",
-    "seasons": ["Winter"],
+    "seasons": [
+      "Winter"
+    ],
     "when": "Twelve days in early February",
     "address": "4800 US-301 N, Tampa, FL 33610",
     "description": "Midway rides, fair food, livestock shows and live entertainment at the Florida State Fairgrounds, east of downtown. Dates move a little each year, so check the fair's own site before you plan.",
-    "url": "https://www.floridastatefair.com/"
+    "url": "https://www.floridastatefair.com/",
+    "imageCredit": "stateFairGate"
   },
   {
     "name": "Florida Strawberry Festival",
     "kind": "Festival",
-    "seasons": ["Spring"],
+    "seasons": [
+      "Spring"
+    ],
     "when": "Eleven days from early March — 4 to 14 March 2027",
     "address": "303 Berryfest Pl, Plant City, FL 33563",
     "description": "A Hillsborough County tradition in Plant City, the strawberry capital of the region: strawberry shortcake, rides, exhibits and a daily concert series.",
-    "url": "https://flstrawberryfestival.com/"
+    "url": "https://flstrawberryfestival.com/",
+    "imageCredit": ""
   },
   {
     "name": "St. Pete Pride",
     "kind": "Festival",
-    "seasons": ["Summer"],
+    "seasons": [
+      "Summer"
+    ],
     "when": "Usually the last weekend of June — official 2027 dates not yet announced",
     "address": "Downtown St. Petersburg, FL 33701",
     "description": "A parade and street festival through downtown St. Petersburg, across the bay from Tampa. Look at the organisers' site for this year's dates and schedule.",
-    "url": "https://www.stpetepride.org/"
+    "url": "https://www.stpetepride.org/",
+    "imageCredit": ""
   },
   {
     "name": "Howl-O-Scream at Busch Gardens",
     "kind": "Festival",
-    "seasons": ["Fall"],
+    "seasons": [
+      "Fall"
+    ],
     "when": "Select nights from September into early November, 7 pm until midnight",
     "address": "10165 McKinley Dr, Tampa, FL 33612",
     "description": "Busch Gardens turns into a Halloween park after dark, with haunted houses, scare zones and shows. It is a separate ticket from daytime admission, and some of the content is not suitable for young children.",
-    "url": "https://buschgardens.com/tampa/events/howl-o-scream/"
+    "url": "https://buschgardens.com/tampa/events/howl-o-scream/",
+    "imageCredit": "howlOScream"
   },
   {
     "name": "Manatee season at the Manatee Viewing Center",
     "kind": "Seasonal wildlife",
-    "seasons": ["Fall", "Winter", "Spring"],
+    "seasons": [
+      "Fall",
+      "Winter",
+      "Spring"
+    ],
     "when": "Opens 1 November, closes 15 April, 10 am to 5 pm",
     "address": "6990 Dickman Rd, Apollo Beach, FL 33572",
     "description": "When the bay cools, manatees gather in the warm water beside Tampa Electric's Big Bend power station. The viewing centre is free, with boardwalks over the water and a touch tank. It is closed on Thanksgiving, Christmas and Easter.",
-    "url": "https://www.tampaelectric.com/mediacenter/2025/10-28-2025/"
+    "url": "https://www.tampaelectric.com/mediacenter/2025/10-28-2025/",
+    "imageCredit": "manatee"
   },
   {
     "name": "Ybor City's cigar heritage",
     "kind": "Tradition",
-    "seasons": ["Year-round"],
+    "seasons": [
+      "Year-round"
+    ],
     "when": "Open all year",
     "address": "E 7th Ave, Ybor City, Tampa, FL 33605",
     "description": "Ybor City was founded in the 1880s by the Spanish cigar maker Vicente Martinez Ybor. Cuban, Spanish and Italian immigrants worked its cigar factories from the 1890s until the 1930s, and the brick streets, social clubs and cafés they built are now a National Historic Landmark District.",
-    "url": "https://www.tampa.gov/neighborhoods/historic-ybor"
+    "url": "https://www.tampa.gov/neighborhoods/historic-ybor",
+    "imageCredit": "yborCigarDisplay"
   },
   {
     "name": "The Tampa Cuban sandwich",
     "kind": "Local flavour",
-    "seasons": ["Year-round"],
+    "seasons": [
+      "Year-round"
+    ],
     "when": "Served all year",
     "address": "2117 E 7th Ave, Tampa, FL 33605",
     "description": "Ybor City's cigar-factory cafés are where the Cuban sandwich grew up. Tampa's version is pressed with roast pork, ham, Swiss cheese, pickles and mustard on Cuban bread, and Tampa cooks add Genoa salami. The Columbia Restaurant, open in Ybor City since 1905, serves one.",
-    "url": "https://www.columbiarestaurant.com/ybor-city-tampa"
+    "url": "https://www.columbiarestaurant.com/ybor-city-tampa",
+    "imageCredit": "cubanSandwich"
   },
   {
     "name": "Ybor City Saturday Market",
     "kind": "Local flavour",
-    "seasons": ["Year-round"],
+    "seasons": [
+      "Year-round"
+    ],
     "when": "Every Saturday — hours change between seasons",
     "address": "1800 E 8th Ave, Tampa, FL 33605",
     "description": "A free open-air market at Centennial Park in Ybor City: local produce, plants, food and handmade goods. Check the market's site for this season's hours.",
-    "url": "https://ybormarket.com/"
+    "url": "https://ybormarket.com/",
+    "imageCredit": ""
   }
 ]

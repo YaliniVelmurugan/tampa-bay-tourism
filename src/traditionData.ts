@@ -7,6 +7,7 @@
 
 import traditionData from "./resources/traditions.json";
 import seasonData from "./resources/seasons.json";
+import imageCreditData from "./resources/traditionImageCredits.json";
 
 export const seasonNames = ["Winter", "Spring", "Summer", "Fall"] as const;
 export type SeasonName = (typeof seasonNames)[number];
@@ -28,6 +29,19 @@ export type Tradition = {
   description: string;
   /** The organiser's or operator's own site, or an official page about it. */
   url: string;
+  /** An id in traditionImageCredits.json, or "" when there is no free photo (the card shows a gradient panel). */
+  imageCredit: string;
+};
+
+/** One photograph, with the details the credits page and the card's badge need. */
+export type TraditionImageCredit = {
+  src: string;
+  alt: string;
+  title: string;
+  creator: string;
+  sourceUrl: string;
+  license: string;
+  licenseUrl: string;
 };
 
 export type SeasonGuide = {
@@ -62,7 +76,18 @@ function isTradition(value: unknown): value is Tradition {
     typeof value.address === "string" &&
     typeof value.description === "string" &&
     typeof value.url === "string" &&
-    value.url.startsWith("https://")
+    value.url.startsWith("https://") &&
+    typeof value.imageCredit === "string"
+  );
+}
+
+function isImageCredit(value: unknown): value is TraditionImageCredit {
+  if (!isRecord(value)) {
+    return false;
+  }
+
+  return ["src", "alt", "title", "creator", "sourceUrl", "license", "licenseUrl"].every(
+    (field) => typeof value[field] === "string" && value[field] !== "",
   );
 }
 
@@ -83,9 +108,21 @@ function isSeasonGuide(value: unknown): value is SeasonGuide {
   );
 }
 
+export const traditionImageCredits: Record<string, TraditionImageCredit> = {};
+for (const [id, credit] of Object.entries(imageCreditData)) {
+  if (!isImageCredit(credit)) {
+    throw new Error(`Invalid image credit "${id}" in resources/traditionImageCredits.json.`);
+  }
+  traditionImageCredits[id] = credit;
+}
+
 export const traditions: Tradition[] = traditionData.map((tradition, index) => {
   if (!isTradition(tradition)) {
     throw new Error(`Invalid tradition data at index ${index} in resources/traditions.json.`);
+  }
+
+  if (tradition.imageCredit && !traditionImageCredits[tradition.imageCredit]) {
+    throw new Error(`Unknown imageCredit "${tradition.imageCredit}" at index ${index} in resources/traditions.json.`);
   }
 
   return tradition;

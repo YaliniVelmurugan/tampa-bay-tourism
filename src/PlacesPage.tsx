@@ -113,6 +113,9 @@ export default function PlacesPage({
             <a className="nav-link text-[#ffcf63]" href="/places" aria-current="page">
               PLACES TO GO
             </a>
+            <a className="nav-link" href="/#traditions">
+              <span className="xl:hidden">FESTIVALS</span><span className="hidden xl:inline">FESTIVALS &amp; SEASONS</span>
+            </a>
             <a className="nav-link" href="/#plan">
               PLAN YOUR TRIP
             </a>
@@ -139,6 +142,7 @@ export default function PlacesPage({
               ["Things to do", "/#discover"],
               ["Events", "/events"],
               ["Places to go", "/places"],
+              ["Festivals & seasons", "/#traditions"],
               ["Plan your trip", "/#plan"],
               ["Our Tampa", "/#about"],
               ["My trip", "/trip"],

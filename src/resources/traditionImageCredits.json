@@ -1,0 +1,56 @@
+{
+  "gasparillaShip": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/The_Jose_Gasparilla_pirate_ship.jpg/960px-The_Jose_Gasparilla_pirate_ship.jpg",
+    "alt": "The Jose Gasparilla pirate ship, covered in flags, afloat on the water beside downtown Tampa",
+    "title": "The Jose Gasparilla pirate ship",
+    "creator": "Jerry Glaser",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Jose_Gasparilla_pirate_ship.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "stateFairGate": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Florida_State_Fairgrounds_entrance_gate_-_Flickr_-_sylvar.jpg/960px-Florida_State_Fairgrounds_entrance_gate_-_Flickr_-_sylvar.jpg",
+    "alt": "The arched pink gateway of the Florida State Fairgrounds, framed by palm trees",
+    "title": "Florida State Fairgrounds entrance gate - Flickr - sylvar",
+    "creator": "sylvar",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Florida_State_Fairgrounds_entrance_gate_-_Flickr_-_sylvar.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "manatee": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Florida_Manatee_-_Trichechus_manatus_latirostris%2C_Big_Bend_Power_Station%2C_Apollo_Beach%2C_Florida.jpg/960px-Florida_Manatee_-_Trichechus_manatus_latirostris%2C_Big_Bend_Power_Station%2C_Apollo_Beach%2C_Florida.jpg",
+    "alt": "A Florida manatee surfacing in the warm water at Big Bend Power Station in Apollo Beach",
+    "title": "Florida Manatee - Trichechus manatus latirostris, Big Bend Power Station, Apollo Beach, Florida",
+    "creator": "Judy Gallagher",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Florida_Manatee_-_Trichechus_manatus_latirostris,_Big_Bend_Power_Station,_Apollo_Beach,_Florida.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "yborCigarDisplay": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Cigar_making_display%2C_Ybor_City_Museum_State_Park%2C_Tampa%2C_Florida.jpg/960px-Cigar_making_display%2C_Ybor_City_Museum_State_Park%2C_Tampa%2C_Florida.jpg",
+    "alt": "A cigar rollers' bench with old cigar presses in front of a mural of a crowded Ybor City cigar factory",
+    "title": "Cigar making display, Ybor City Museum State Park, Tampa, Florida",
+    "creator": "Peter K Burian",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cigar_making_display,_Ybor_City_Museum_State_Park,_Tampa,_Florida.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "cubanSandwich": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Tampa_Cuban_Sandwich.jpg/960px-Tampa_Cuban_Sandwich.jpg",
+    "alt": "A pressed Tampa Cuban sandwich cut in half, showing ham, roast pork, cheese and mustard",
+    "title": "Tampa Cuban Sandwich",
+    "creator": "Kramtronik",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tampa_Cuban_Sandwich.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "howlOScream": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/HOS_Shop_of_Horrors_2009.jpg/960px-HOS_Shop_of_Horrors_2009.jpg",
+    "alt": "The Howl-O-Scream Shop of Horrors entrance at Busch Gardens Tampa Bay",
+    "title": "HOS Shop of Horrors 2009",
+    "creator": "Snowman Guy",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:HOS_Shop_of_Horrors_2009.jpg",
+    "license": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  }
+}

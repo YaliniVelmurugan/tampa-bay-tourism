@@ -1,21 +1,21 @@
 [
   {
     "name": "Restaurants",
-    "image": "/images/restaurants/columbia-ybor-city.jpg",
-    "imageAlt": "Historic Columbia Restaurant in Ybor City",
-    "credit": "LittleT889 · CC BY 4.0"
+    "image": "/images/restaurants/sapphire-lounge.jpg",
+    "imageAlt": "A candlelit dinner table set for a group, illustrative photo of a Tampa Bay restaurant",
+    "credit": "Dennis Wong · CC BY 2.0"
   },
   {
     "name": "Theme parks",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Iron_Gwazi_%2811%29.jpg/960px-Iron_Gwazi_%2811%29.jpg",
-    "imageAlt": "Iron Gwazi roller coaster at Busch Gardens Tampa Bay",
-    "credit": "Adog · CC BY-SA 4.0"
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Cheetah_Hunt_hill.jpg/960px-Cheetah_Hunt_hill.jpg",
+    "imageAlt": "The Cheetah Hunt roller coaster train cresting a green and yellow hill at Busch Gardens Tampa Bay, with pink blossom in the foreground",
+    "credit": "Jeremy Thompson · CC BY 2.0"
   },
   {
     "name": "Nature",
-    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Silver_Springs_State_Park_1.jpg/960px-Silver_Springs_State_Park_1.jpg",
-    "imageAlt": "View in Silver Springs State Park",
-    "credit": "P. Hughes · CC BY-SA 4.0"
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/2017_Sarasota_Folks_Enjoying_Sunset_at_Siesta_Beach_on_Siesta_Key_01_FRD_9716.jpg/960px-2017_Sarasota_Folks_Enjoying_Sunset_at_Siesta_Beach_on_Siesta_Key_01_FRD_9716.jpg",
+    "imageAlt": "Sunset at Siesta Beach on Siesta Key",
+    "credit": "Fred Hsu · CC BY-SA 3.0"
   },
   {
     "name": "Shopping",
@@ -31,9 +31,9 @@
   },
   {
     "name": "Hospitality",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Don_CeSar_Hotel-_St._Petersburg_Beach%2C_Florida_%288410317737%29.jpg",
-    "imageAlt": "Historic Don CeSar Hotel in St. Pete Beach",
-    "credit": "Florida Memory · Public domain"
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/St_Pete_Beach_FL_Don_Ce_Sar01.jpg/960px-St_Pete_Beach_FL_Don_Ce_Sar01.jpg",
+    "imageAlt": "The pink Don CeSar hotel on St. Pete Beach framed by palm trees",
+    "credit": "Ebyabe · CC BY-SA 3.0"
   },
   {
     "name": "Family fun",

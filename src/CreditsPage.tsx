@@ -5,6 +5,7 @@ import { restaurantImageCredits } from './restaurantImageCredits'
 import { siteImageCredits, type SiteImageCreditId } from './siteImageCredits'
 import { themeParks } from './themeParkData'
 import { thingsToDoImageCredits } from './thingsToDoImageCredits'
+import { traditionImageCredits } from './traditionData'
 
 /**
  * Every photograph on this site in one list, assembled from the same credit records the pages
@@ -27,6 +28,7 @@ type CreditGroup = { heading: string; note: string; credits: Credit[] }
 const siteImageUsedOn: Record<SiteImageCreditId, string> = {
   tampaHero: 'Banner on Home, Events, Things to do and Places',
   tampaSkyline: 'Home · Your trip, made easy',
+  cheetahHunt: 'Places to go · Theme parks thumbnail',
 }
 
 const groups: CreditGroup[] = [
@@ -40,6 +42,18 @@ const groups: CreditGroup[] = [
       licenseUrl: credit.licenseUrl,
       sourceUrl: credit.sourceUrl,
       usedOn: 'Things to do',
+    })),
+  },
+  {
+    heading: 'Festivals & traditions',
+    note: 'Photographs on the Festivals & traditions page. A festival with no freely licensed photo shows a plain panel instead, so it has no entry here.',
+    credits: Object.values(traditionImageCredits).map((credit) => ({
+      title: credit.title,
+      creator: credit.creator,
+      license: credit.license,
+      licenseUrl: credit.licenseUrl,
+      sourceUrl: credit.sourceUrl,
+      usedOn: 'Festivals & traditions',
     })),
   },
   {

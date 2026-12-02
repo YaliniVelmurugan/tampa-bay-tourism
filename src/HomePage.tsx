@@ -141,6 +141,7 @@ export default function App() {
             <a className="nav-link" href="#discover">THINGS TO DO</a>
             <a className="nav-link" href="#events">EVENTS</a>
             <a className="nav-link" href="#places">PLACES TO GO</a>
+            <a className="nav-link" href="#traditions"><span className="xl:hidden">FESTIVALS</span><span className="hidden xl:inline">FESTIVALS &amp; SEASONS</span></a>
             <a className="nav-link" href="#plan">PLAN YOUR TRIP</a>
             <a className="nav-link" href="#about">OUR TAMPA</a>
           </nav>
@@ -164,8 +165,8 @@ export default function App() {
 
         {menuOpen && (
           <nav id="mobile-navigation" className="mx-5 rounded-2xl bg-[#f7f3ea] p-6 text-[#113b3d] shadow-2xl lg:hidden">
-            {['Things to do', 'Events', 'Places to go', 'Plan your trip', 'Our Tampa', 'My trip'].map((item, index) => (
-              <a key={item} onClick={() => setMenuOpen(false)} href={['#discover', '#events', '#places', '#plan', '#about', '/trip'][index]} className="flex items-center justify-between border-b border-[#113b3d]/10 py-4 font-bold uppercase tracking-wider">
+            {['Things to do', 'Events', 'Places to go', 'Festivals & seasons', 'Plan your trip', 'Our Tampa', 'My trip'].map((item, index) => (
+              <a key={item} onClick={() => setMenuOpen(false)} href={['#discover', '#events', '#places', '#traditions', '#plan', '#about', '/trip'][index]} className="flex items-center justify-between border-b border-[#113b3d]/10 py-4 font-bold uppercase tracking-wider">
                 {item}<Icon name="chevron" className="h-4 w-4" />
               </a>
             ))}
@@ -321,7 +322,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="events" className="px-5 pb-24 pt-12 sm:px-8 lg:px-12 lg:pb-28 lg:pt-14">
+        <section id="events" className="px-5 pt-12 sm:px-8 lg:px-12 lg:pt-14">
           <div className="mx-auto max-w-[1344px]">
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <div>
@@ -379,7 +380,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="places" className="bg-white/45 px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+        <section id="places" className="px-5 pt-12 sm:px-8 lg:px-12 lg:pt-14">
           <div className="mx-auto max-w-[1344px]">
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <div>
@@ -409,7 +410,7 @@ export default function App() {
           </div>
         </section>
 
-        <section id="traditions" className="px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+        <section id="traditions" className="px-5 pb-16 pt-12 sm:px-8 lg:px-12 lg:pb-20 lg:pt-14">
           <div className="mx-auto max-w-[1344px]">
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <div>

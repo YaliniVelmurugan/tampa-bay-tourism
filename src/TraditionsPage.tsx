@@ -3,6 +3,7 @@ import SitePage, { SiteIcon } from './SitePage'
 import {
   happensIn,
   seasonGuides,
+  traditionImageCredits,
   traditionKinds,
   traditionSeasons,
   traditions,
@@ -13,15 +14,51 @@ import {
 
 const mapsUrl = (address: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
 
+/** The card's photo with its credit, or the gradient panel when there is no free photo or it fails to load. */
+function TraditionHeader({ tradition }: { tradition: Tradition }) {
+  const [failed, setFailed] = useState(false)
+  const credit = tradition.imageCredit ? traditionImageCredits[tradition.imageCredit] : undefined
+  const label = (
+    <>
+      <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#ffcf63]">
+        {tradition.kind} · {tradition.seasons.join(', ')}
+      </p>
+      <h3 className="mt-2 font-display text-3xl leading-tight tracking-[-.02em]">{tradition.name}</h3>
+    </>
+  )
+
+  if (!credit || failed) {
+    return <div className="bg-[linear-gradient(135deg,#0d3d3e_0%,#1f6b68_60%,#e55e3d_140%)] px-6 py-5 text-white">{label}</div>
+  }
+
+  return (
+    <div className="relative h-56 overflow-hidden bg-[#082f31] text-white">
+      <img
+        src={credit.src}
+        alt={credit.alt}
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailed(true)}
+        className="h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#082f31] via-[#082f31]/55 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 px-6 pb-9">{label}</div>
+      <a
+        href={credit.sourceUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="absolute bottom-2 left-6 text-[9px] text-white/85 underline underline-offset-2 hover:text-white"
+      >
+        Photo: {credit.creator} · {credit.license}
+      </a>
+    </div>
+  )
+}
+
 function TraditionCard({ tradition }: { tradition: Tradition }) {
   return (
     <article className="flex flex-col overflow-hidden rounded-[1.35rem] border border-[#113b3d]/12 bg-white/70 transition duration-300 hover:-translate-y-1 hover:border-[#e55e3d]/50 hover:shadow-[0_18px_40px_rgba(17,59,61,.09)]">
-      <div className="bg-[linear-gradient(135deg,#0d3d3e_0%,#1f6b68_60%,#e55e3d_140%)] px-6 py-5 text-white">
-        <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#ffcf63]">
-          {tradition.kind} · {tradition.seasons.join(', ')}
-        </p>
-        <h3 className="mt-2 font-display text-3xl leading-tight tracking-[-.02em]">{tradition.name}</h3>
-      </div>
+      <TraditionHeader tradition={tradition} />
       <div className="flex flex-1 flex-col px-6 pb-6 pt-5">
         <p className="flex items-start gap-2 text-sm font-semibold leading-6">
           <SiteIcon name="calendar" className="mt-0.5 h-4 w-4 shrink-0 text-[#e55e3d]" />

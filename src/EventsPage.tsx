@@ -104,6 +104,7 @@ export default function EventsPage() {
             <a className="nav-link" href="/#discover">THINGS TO DO</a>
             <a className="nav-link text-[#ffcf63]" href="/events" aria-current="page">EVENTS</a>
             <a className="nav-link" href="/places">PLACES TO GO</a>
+            <a className="nav-link" href="/#traditions"><span className="xl:hidden">FESTIVALS</span><span className="hidden xl:inline">FESTIVALS &amp; SEASONS</span></a>
             <a className="nav-link" href="/#plan">PLAN YOUR TRIP</a>
             <a className="nav-link" href="/#about">OUR TAMPA</a>
           </nav>
@@ -125,6 +126,7 @@ export default function EventsPage() {
               ['Things to do', '/#discover'],
               ['Events', '/events'],
               ['Places to go', '/places'],
+              ['Festivals & seasons', '/#traditions'],
               ['Plan your trip', '/#plan'],
               ['Our Tampa', '/#about'],
               ['My trip', '/trip'],

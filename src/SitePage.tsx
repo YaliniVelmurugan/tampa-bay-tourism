@@ -37,6 +37,7 @@ const navItems = [
   ['Things to do', '/things-to-do'],
   ['Events', '/events'],
   ['Places to go', '/places'],
+  ['Festivals & seasons', '/#traditions'],
   ['Plan your trip', '/#plan'],
   ['Our Tampa', '/#about'],
 ] as const
