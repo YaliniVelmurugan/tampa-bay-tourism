@@ -12,3 +12,4 @@
 - Raise the contrast of the smallest captions (text-white/55 and text-white/60 over the teal) to meet 4.5:1, and update the "what is not finished" list on /accessibility once done.
 - Download the hotlinked Wikimedia photos into public/images/ and point the credit modules at the local copies.
 - Split the bundle per route: all pages ship in one 380 KB chunk.
+- Re-check the Festivals & traditions dates each year (`src/resources/traditions.json`): Gasparilla and the Strawberry Festival name one confirmed 2027 date range, and St. Pete Pride's 2027 dates were not yet announced. The Florida State Fair and Florida State Parks sites block automated link checks, so open those two links by hand.

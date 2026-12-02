@@ -40,6 +40,9 @@ without the events proxy. Recover from them deliberately, not wholesale; they ex
   (presentation only; each reads its records from a loader)
 - `src/ThingsToDoPage.tsx` — `/things-to-do`, the top-10 list and "Family fun & adventures"
   (its attraction data and icons are inline, not in `src/resources/`)
+- `src/TraditionsPage.tsx` — `/festivals`, the festivals, traditions and best-time-to-visit-by-season guide, with season and type filters
+- `src/traditionData.ts` — loader for `resources/traditions.json` and `resources/seasons.json`; every record names an official `url`, and
+  dates that move each year are described in words ("early February") rather than hard-coded
 - `src/thingsToDoData.ts` — loader for the Things to Do listings (`attractions`, `familyAdventures`); they sit
   beside the page so the search index can read them too
 - `src/thingsToDoImageCredits.ts` — every Things to Do photo: Commons URL, alt text, creator, licence and
@@ -50,7 +53,7 @@ without the events proxy. Recover from them deliberately, not wholesale; they ex
 - `src/WeatherCard.tsx` — the "Right now in Tampa" card that reads it
 - `src/TripEssentials.tsx` — the four "Good to know" blocks and the resources each one opens
 - `src/resources/*.json` — **all listing data**: `thingsToDo.json`, `familyAdventures.json`, `restaurants.json`,
-  `themeParks.json`, `nature.json`, `hotels.json`, `placeCategories.json`
+  `themeParks.json`, `nature.json`, `hotels.json`, `placeCategories.json`, `traditions.json`, `seasons.json`
 - `src/thingsToDoData.ts`, `src/restaurantData.ts`, `src/themeParkData.ts`, `src/natureData.ts`, `src/hotelData.ts`,
   `src/placeCategoryData.ts` — typed loaders + runtime validation, one per JSON file
 - `src/restaurantImageCredits.ts` — photo credit records keyed by id
@@ -77,7 +80,7 @@ without the events proxy. Recover from them deliberately, not wholesale; they ex
 ## Routing
 
 There is no router library. `App.tsx` reads `window.location.pathname`, strips trailing slashes and
-switches on it: `/`, `/events`, `/things-to-do`, `/places`, `/places/<category-slug>`, `/search`, `/trip`,
+switches on it: `/`, `/events`, `/things-to-do`, `/festivals`, `/places`, `/places/<category-slug>`, `/search`, `/trip`,
 `/credits`, `/contact`, `/accessibility` and `/privacy`. **Anything else renders `NotFoundPage`** — never the
 home page, so a mistyped link says so. Category slugs are mapped to display names (`theme-parks` →
 `Theme parks`) inside `App.tsx`.

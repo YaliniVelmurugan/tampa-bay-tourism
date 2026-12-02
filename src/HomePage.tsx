@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { DAYS_AHEAD, addDays, fetchEvents, toDayKey, type EventItem } from './tampaEvents'
 import { HeroCredit, SiteFooter, SkipLink } from './SitePage'
 import { listedPlaceCategories, placeCategorySlug } from './placeCategoryData'
+import { traditions } from './traditionData'
 import { useMyTrip } from './myTrip'
 import { siteImageCredits } from './siteImageCredits'
 import { creditLabel, thingsToDoImageCredits, type ThingsToDoImageCreditId } from './thingsToDoImageCredits'
@@ -77,6 +78,14 @@ const displayDate = (event: EventItem, todayKey: string) => {
   const date = new Date(year, month - 1, day)
   return { day: String(day), month: date.toLocaleDateString('en-US', { month: 'short' }).toUpperCase() }
 }
+
+/** The traditions the home page teases; the rest are on /festivals. */
+const featuredNames = ['Gasparilla Pirate Fest', "Ybor City's cigar heritage", 'The Tampa Cuban sandwich', 'Manatee season at the Manatee Viewing Center']
+const featuredTraditions = featuredNames.map((name) => {
+  const tradition = traditions.find((item) => item.name === name)
+  if (!tradition) throw new Error(`Featured tradition not found: ${name}`)
+  return tradition
+})
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -394,6 +403,35 @@ export default function App() {
                     <span className="absolute bottom-2 left-2 rounded-full bg-[#082f31]/85 px-2.5 py-1 text-[9px] font-medium text-white">Photo: {category.credit}</span>
                   </div>
                   <h3 className="px-6 py-5 font-display text-3xl tracking-[-.02em] transition group-hover:text-[#e55e3d]">{category.name}</h3>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="traditions" className="px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+          <div className="mx-auto max-w-[1344px]">
+            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+              <div>
+                <p className="eyebrow">LOCAL TRADITIONS</p>
+                <h2 className="mt-4 font-display text-5xl transition hover:text-[#e55e3d] sm:text-6xl">
+                  <a href="/festivals">Festivals &amp; traditions.</a>
+                </h2>
+              </div>
+              <a href="/festivals" className="inline-flex items-center gap-3 text-xs font-bold tracking-[.15em] text-[#e55e3d]">SEE EVERY SEASON <Icon name="arrow" className="h-4 w-4" /></a>
+            </div>
+
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {featuredTraditions.map((tradition) => (
+                <a
+                  key={tradition.name}
+                  href="/festivals"
+                  className="group flex flex-col rounded-[1.35rem] bg-[linear-gradient(135deg,#0d3d3e_0%,#1f6b68_60%,#e55e3d_140%)] p-6 text-white transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(17,59,61,.18)]"
+                >
+                  <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#ffcf63]">{tradition.kind}</p>
+                  <h3 className="mt-3 font-display text-3xl leading-tight">{tradition.name}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-6 text-white/80">{tradition.when}</p>
+                  <span className="mt-5 inline-flex items-center gap-2 text-[10px] font-bold tracking-[.16em] text-[#ffcf63] group-hover:text-white">LEARN MORE <Icon name="arrow" className="h-4 w-4" /></span>
                 </a>
               ))}
             </div>

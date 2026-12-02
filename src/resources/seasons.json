@@ -1,0 +1,34 @@
+[
+  {
+    "season": "Winter",
+    "months": "December to February",
+    "headline": "Festival season and manatees",
+    "summary": "Tampa's busiest cultural stretch: Gasparilla in late January, the Florida State Fair in early February, and manatees gathering at the Manatee Viewing Center until 15 April. Hurricane season has ended.",
+    "sourceLabel": "National Weather Service Tampa Bay",
+    "sourceUrl": "https://www.weather.gov/tbw/rainyseason"
+  },
+  {
+    "season": "Spring",
+    "months": "March to May",
+    "headline": "Strawberries, before the rainy season",
+    "summary": "The Florida Strawberry Festival fills the first half of March. The rainy season does not start until the end of May, so spring is a good time for the beaches, the Riverwalk and outdoor parks.",
+    "sourceLabel": "National Weather Service Tampa Bay",
+    "sourceUrl": "https://www.weather.gov/tbw/rainyseason"
+  },
+  {
+    "season": "Summer",
+    "months": "June to August",
+    "headline": "Hot, with afternoon storms",
+    "summary": "The rainy season runs from 25 May to 10 October and peaks from July to early September, so plan outdoor time for the morning and keep afternoons for aquariums, museums and indoor attractions. St. Pete Pride is usually in late June.",
+    "sourceLabel": "National Weather Service Tampa Bay",
+    "sourceUrl": "https://www.weather.gov/tbw/rainyseason"
+  },
+  {
+    "season": "Fall",
+    "months": "September to November",
+    "headline": "Halloween nights and hurricane watch",
+    "summary": "Howl-O-Scream runs on select nights at Busch Gardens, and the Manatee Viewing Center reopens on 1 November. The Atlantic hurricane season runs until 30 November, so travel insurance is worth considering.",
+    "sourceLabel": "National Weather Service Tampa Bay",
+    "sourceUrl": "https://www.weather.gov/tbw/rainyseason"
+  }
+]

@@ -69,6 +69,12 @@ export const pageMeta = {
       'The ten best things to do in Tampa, plus family trips around the bay: aquariums, historic Ybor City, the Riverwalk, theme parks and the Gulf beaches.',
     path: '/things-to-do',
   },
+  festivals: {
+    title: 'Festivals & Traditions',
+    description:
+      'Gasparilla, the Florida State Fair, Ybor City’s cigar heritage, the Tampa Cuban sandwich and manatee season: what to see in Tampa Bay in every season, with official links.',
+    path: '/festivals',
+  },
   places: {
     title: 'Places to Go',
     description:

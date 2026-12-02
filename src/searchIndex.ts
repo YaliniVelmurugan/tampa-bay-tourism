@@ -7,8 +7,9 @@ import { hotels } from './hotelData'
 import { naturePlaces } from './natureData'
 import { restaurants } from './restaurantData'
 import { themeParks } from './themeParkData'
+import { traditions } from './traditionData'
 
-export type SearchResultKind = 'Thing to do' | 'Restaurant' | 'Theme park' | 'Nature' | 'Stay' | 'Page'
+export type SearchResultKind = 'Thing to do' | 'Restaurant' | 'Theme park' | 'Nature' | 'Stay' | 'Festival' | 'Page'
 
 export type SearchResult = {
   id: string
@@ -44,6 +45,15 @@ const sitePages: SearchResult[] = [
     description: 'Everything on in Tampa over the next ten days, with a calendar view and a free-only filter.',
     href: '/events',
     keywords: 'festival concert market whats on calendar free',
+  },
+  {
+    id: 'page-festivals',
+    kind: 'Page',
+    title: 'Festivals & traditions',
+    category: 'SECTION',
+    description: 'Gasparilla, the Florida State Fair, Ybor City heritage and manatee season, with the best time to visit in every season.',
+    href: '/festivals',
+    keywords: 'festival tradition culture heritage season best time to visit seasonal local customs gasparilla pirate',
   },
   {
     id: 'page-places',
@@ -142,6 +152,17 @@ export const searchIndex: SearchResult[] = [
     address: hotel.address,
     url: hotel.url,
     keywords: `${hotel.type} ${hotel.area} hotel resort stay accommodation lodging where to stay`,
+  })),
+  ...traditions.map((tradition) => ({
+    id: `festival-${slug(tradition.name)}`,
+    kind: 'Festival' as const,
+    title: tradition.name,
+    category: tradition.kind.toUpperCase(),
+    description: `${tradition.when}. ${tradition.description}`,
+    href: '/festivals',
+    address: tradition.address,
+    url: tradition.url,
+    keywords: `${tradition.seasons.join(' ')} ${tradition.kind} festival tradition seasonal event culture heritage`,
   })),
   ...sitePages,
 ]

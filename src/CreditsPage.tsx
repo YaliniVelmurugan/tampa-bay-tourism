@@ -127,6 +127,11 @@ const dataSources = [
     href: 'https://commons.wikimedia.org/',
   },
   {
+    label: 'Festival and tradition organisers',
+    note: 'The dates, places and descriptions on the Festivals & traditions page come from each organiser’s or operator’s own website, linked from its card, and from the National Weather Service Tampa Bay office for the seasonal weather. Dates change each year, so every card sends you to the source.',
+    href: 'https://www.weather.gov/tbw/rainyseason',
+  },
+  {
     label: 'City of Tampa & Visit Tampa Bay',
     note: 'The visitor information, transport links and seasonal advice in the “Good to know” blocks come from official city and destination pages, each linked where it is used.',
     href: 'https://www.tampa.gov/',

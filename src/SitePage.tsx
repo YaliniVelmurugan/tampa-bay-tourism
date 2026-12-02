@@ -41,6 +41,9 @@ const navItems = [
   ['Our Tampa', '/#about'],
 ] as const
 
+/** The mobile menu also carries the saved list, which has no room in the desktop bar. */
+const mobileNavItems = [...navItems, ['My trip', '/trip']] as const
+
 /** The first thing a keyboard reaches on the page: it jumps the header nav. */
 /** The "Photo: creator · licence" badge for the banner photo; place it inside the hero `<section>`. */
 export function HeroCredit() {
@@ -112,7 +115,7 @@ function SiteHeader({ current }: { current?: string }) {
 
       {menuOpen && (
         <nav id="mobile-navigation" className="mx-5 mb-5 rounded-2xl bg-[#f7f3ea] p-6 text-[#113b3d] shadow-2xl lg:hidden" aria-label="Main">
-          {navItems.map(([label, href]) => (
+          {mobileNavItems.map(([label, href]) => (
             <a key={label} href={href} onClick={() => setMenuOpen(false)} className="flex items-center justify-between border-b border-[#113b3d]/10 py-4 font-bold uppercase tracking-wider">
               {label}
               <SiteIcon name="chevron" className="h-4 w-4" />
@@ -130,6 +133,7 @@ const footerColumns = [
     links: [
       ['Things to do', '/things-to-do'],
       ['Events & festivals', '/events'],
+      ['Festivals & traditions', '/festivals'],
       ['Places to go', '/places'],
       ['Search the guide', '/search'],
       ['My trip', '/trip'],

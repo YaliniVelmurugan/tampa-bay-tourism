@@ -7,6 +7,7 @@ import NotFoundPage from './NotFoundPage'
 import PlacesPage from './PlacesPage'
 import SearchPage from './SearchPage'
 import ThingsToDoPage from './ThingsToDoPage'
+import TraditionsPage from './TraditionsPage'
 import TripPage from './TripPage'
 import { applyPageMeta, pageMeta, placesCategoryMeta, searchMeta, type PageMeta } from './siteMeta'
 
@@ -26,6 +27,7 @@ function route(path: string): { meta: PageMeta; page: React.ReactNode } {
   if (path === '' || path === '/') return { meta: pageMeta.home, page: <HomePage /> }
   if (path === '/events') return { meta: pageMeta.events, page: <EventsPage /> }
   if (path === '/things-to-do') return { meta: pageMeta.thingsToDo, page: <ThingsToDoPage /> }
+  if (path === '/festivals') return { meta: pageMeta.festivals, page: <TraditionsPage /> }
 
   if (path === '/trip') return { meta: pageMeta.trip, page: <TripPage /> }
   if (path === '/credits') return { meta: pageMeta.credits, page: <CreditsPage /> }

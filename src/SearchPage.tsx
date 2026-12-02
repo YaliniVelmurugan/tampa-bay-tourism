@@ -5,7 +5,7 @@ import { DAYS_AHEAD, addDays, fetchEvents, type EventItem } from './tampaEvents'
 
 const mapsUrl = (address: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
 
-const kindOrder: SearchResultKind[] = ['Thing to do', 'Restaurant', 'Theme park', 'Nature', 'Stay', 'Page']
+const kindOrder: SearchResultKind[] = ['Thing to do', 'Restaurant', 'Theme park', 'Nature', 'Stay', 'Festival', 'Page']
 
 const kindLabels: Record<SearchResultKind, string> = {
   'Thing to do': 'Things to do',
@@ -13,6 +13,7 @@ const kindLabels: Record<SearchResultKind, string> = {
   'Theme park': 'Theme parks',
   Nature: 'Nature',
   Stay: 'Where to stay',
+  Festival: 'Festivals & traditions',
   Page: 'Pages on this site',
 }
 
